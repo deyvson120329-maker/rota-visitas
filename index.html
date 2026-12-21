@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rota de visitas · falta positivar</title>
+<meta name="theme-color" content="#1a0f1f">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2f7,#1a0f1f);--card:light-dark(#fff,#26182c);--ink:light-dark(#1a0f1f,#fff);--mut:light-dark(#6b5a72,#bba9c4);--rose:#ff8fa3;--dusk:#8f7aa8;--ok:light-dark(#2f7d4f,#7fd3a1);--line:light-dark(#e6dcea,#3a2842)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button,a.b{font:600 15px Inter,sans-serif;min-height:44px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#1a0f1f;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 16px}
+header h1{font-size:32px;font-weight:300}
+header p{margin:6px 0 0;color:#bba9c4;font-size:14px}
+.bar{height:8px;border-radius:8px;background:#3a2842;margin-top:12px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px;color:#ddd}
+.stats b{color:#fff}
+.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tools button{background:#3a2842;color:#fff;font-size:14px;min-height:40px}
+.tools button[aria-pressed=true]{background:var(--rose);color:#1a0f1f}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<style>
+#gate{position:fixed;inset:0;background:#1a0f1f;color:#fff;z-index:50;display:grid;place-items:center;padding:24px}
+#gate form{width:100%;max-width:340px;display:grid;gap:12px;text-align:center}
+#gate h1{font-size:30px;font-weight:300}
+#gate p{color:#bba9c4;margin:0;font-size:15px}
+#gate input[type=password]{font:600 28px Inter,sans-serif;letter-spacing:.4em;text-align:center;min-height:60px;border-radius:14px;border:0;padding:0 10px}
+#gate label{font-size:15px;color:#ddd;display:flex;gap:8px;justify-content:center;align-items:center}
+#gate label input{width:22px;height:22px}
+#gate button{background:#ff8fa3;color:#1a0f1f;min-height:54px;font-size:17px}
+#gerr{color:#ff8fa3;min-height:1.4em}
+</style>
+<div id="gate"><form id="gform" autocomplete="off">
+  <h1>Rota de visitas</h1>
+  <p>Digite a senha de acesso</p>
+  <input type="password" id="pin" inputmode="numeric" maxlength="12" aria-label="Senha de acesso" autocomplete="off">
+  <label><input type="checkbox" id="lembrar" checked> Lembrar neste celular</label>
+  <button type="submit">Entrar</button>
+  <div id="gerr" role="alert"></div>
+</form></div>
+<header>
+  <h1>Falta positivar</h1>
+  <p>402 · dez/26 — aperte o botão de baixo e siga</p>
+  <div class="bar" id="prog"></div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <button id="resumoBtn">Resumo do dia</button>
+    <button id="telaBtn" aria-pressed="true">Tela acesa</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.c.next{border:2px solid var(--rose)}
+.c.st-pos{border-color:var(--ok);opacity:.7}
+.c.st-nao,.c.st-vis{opacity:.6}
+.top{display:flex;gap:10px;align-items:flex-start}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--dusk);color:#fff;display:grid;place-items:center;font:700 14px Inter}
+.c h2{font-size:19px;font-weight:600}
+.star{color:#e0a100}
+.meta{color:var(--mut);font-size:14px;margin-top:2px}
+.adr{font-size:14px;margin:6px 0 0;color:var(--mut)}
+.warn{font-size:13px;color:#c2185b;margin-top:4px}
+.hr{font-size:13px;font-weight:600;margin-top:4px}
+.hr.open{color:var(--ok)}.hr.closed{color:#c2185b}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;margin-top:6px}
+.chip.pos{background:var(--ok);color:#fff}.chip.vol{background:#e0a100;color:#1a0f1f}.chip.nao{background:#c2185b;color:#fff}.chip.vis{background:var(--dusk);color:#fff}
+.obs{font-size:14px;color:var(--mut);margin-top:4px;font-style:italic}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.go{background:var(--rose);color:#1a0f1f}
+.wz{background:#33ccff;color:#06283d}
+.wa{background:#25d366;color:#062b16}
+.ck{background:transparent;border:1px solid var(--line)!important}
+.res{margin-top:10px;display:grid;gap:8px}
+.res .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.res .row button{font-size:14px;padding:0 6px}
+.bpos{background:var(--ok);color:#fff}.bvol{background:#e0a100;color:#1a0f1f}.bnao{background:#c2185b;color:#fff}
+.res input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+.undo{background:transparent;color:var(--mut);font-size:14px;text-decoration:underline;min-height:36px}
+.sec{font-size:22px;margin:18px 0 4px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.sum b{display:block;font:700 26px "Inter Tight",Inter,sans-serif}.sum span{font-size:13px;color:var(--mut)}
+.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cfg label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.cfg input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;width:100%}
+.big{width:100%;min-height:52px;margin-bottom:14px}
+.tl{display:flex;align-items:baseline;gap:8px;margin:4px 2px 6px}.tl span{font:700 18px "Inter Tight",Inter,sans-serif}.tl small{color:var(--mut);font-size:13px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.note{color:var(--mut);font-size:13px;margin:18px 0}
+.here{display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:14px}
+.here select{flex:1;font:16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+</style>
+<main id="list"></main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:9}
+.dock a{width:100%;max-width:720px;margin:0 auto;display:flex;min-height:58px;font-size:17px;background:var(--ink);color:var(--bg);text-align:center}
+.dock small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.chk{position:fixed;left:16px;right:16px;bottom:96px;max-width:688px;margin:0 auto;background:var(--rose);color:#1a0f1f;font-weight:600;padding:12px 14px;border-radius:12px;z-index:10;text-align:center}
+.chk.ok{background:#2f7d4f;color:#fff}
+.chk[hidden]{display:none}
+dialog{border:0;border-radius:16px;padding:18px;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:22px;margin-bottom:10px}
+dialog textarea{width:100%;min-height:240px;font:14px/1.45 Inter,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+dialog .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+dialog .row a,dialog .row button{font-size:14px}
+.gray{background:var(--line);color:var(--ink)}
+</style>
+<div class="chk" id="chk" role="status" hidden></div>
+<div class="dock"><a class="b" id="next" href="#" target="_blank" rel="noopener"></a></div>
+<dialog id="dlg">
+  <h2>Resumo do dia</h2>
+  <textarea id="rtxt" aria-label="Texto do resumo"></textarea>
+  <div class="row">
+    <a class="b wa" id="rwa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="b go" id="rcopy">Copiar</button>
+    <button class="b gray" id="rclose">Fechar</button>
+  </div>
+</dialog>
+
+<script>
+function app(R,X){
+const STAR=new Set(["55770","40881","60192","42974","42951","47167","42964","42880","51871"]);
+// horários (Google Maps), índice 0=domingo … 6=sábado; "" = fechado
+const H={
+"55770":["08:00-12:00","08:00-18:00","08:00-18:00","08:00-18:00","08:00-18:00","08:00-18:00","08:00-12:00"],
+"42974":["","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00"],
+"42951":["07:00-13:00","07:00-19:00","07:00-19:00","07:00-19:00","07:00-19:00","07:00-19:00","07:00-19:00"],
+"47167":["11:00-14:30","11:00-14:30","11:00-14:30","11:00-14:30","11:00-14:30","11:00-14:30","11:00-14:30"],
+"42964":["07:00-13:00","","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","07:00-19:00"],
+"42952":["08:00-13:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00"],
+"42929":["07:00-17:00","07:00-20:30","07:00-20:30","07:00-20:30","07:00-20:30","07:00-20:30","07:00-20:30"],
+"55082":["09:00-14:00","","","09:00-14:00","09:00-14:00","09:00-14:00","09:00-14:00"],
+"55629":["","09:00-22:30","09:00-22:30","09:00-22:30","09:00-22:30","09:00-22:30","09:00-22:30"],
+"42788":["07:00-22:30","06:00-22:30","06:00-22:30","06:00-22:30","06:00-22:30","06:00-22:30","06:00-22:30"],
+"43073":["08:00-13:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00"],
+"43000":["07:00-14:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00"],
+"49503":["06:00-20:00","06:00-22:00","06:00-22:00","06:00-22:00","06:00-23:00","06:00-22:00","06:00-22:00"],
+"44032":["05:30-21:00","05:30-21:00","05:30-21:00","05:30-21:00","05:30-21:00","05:30-21:00","05:30-21:00"],
+"43123":["06:30-13:30","06:30-20:30","06:30-20:30","06:30-20:30","06:30-20:30","06:30-20:30","06:30-20:30"],
+"62910":["18:00-23:00","18:00-23:00","18:00-23:00","18:00-23:00","18:00-23:00","18:00-23:00","18:00-23:00"],
+"65199":["09:00-20:00","09:00-21:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00"],
+"62337":["07:00-12:00","07:00-19:00","07:00-19:00","07:00-19:00","07:00-19:00","07:00-19:00","07:00-19:00"],
+"64180":["09:00-20:00","09:00-20:00","09:00-20:00","09:00-20:00","09:00-20:00","09:00-22:00","09:00-22:00"],
+"42881":["06:00-13:00","06:00-19:00","06:00-19:00","06:00-19:00","06:00-19:00","06:00-19:00","06:00-19:00"],
+"42962":["","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00"],
+"48936":["","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00"],
+"44965":["10:00-23:59","10:00-23:59","10:00-23:59","10:00-23:59","10:00-23:59","10:00-23:59","10:00-23:59"],
+"48705":["08:00-13:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-20:00","07:00-18:00"],
+"43013":["06:30-13:00","06:30-20:00","06:30-20:00","06:30-20:00","06:30-20:00","06:30-20:00","07:00-20:00"],
+"43661":["08:00-13:00","08:00-14:00","08:00-14:00","08:00-14:00","08:00-14:00","08:00-14:00","08:00-14:00"]
+};
+const KEY="rota-falta-positivar-dez26";
+const ST={pos:"Positivou",vol:"Voltar depois",nao:"Não comprou",vis:"Visitado"};
+let dwell=null,acc=50,gps=null,gpsMsg="Procurando GPS…",lastR=0,openRes=null;
+let done={},cur="rota",here="gps",keep=true;
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+for(const k in done){if(done[k]===true)done[k]={s:"vis",t:Date.now()}}
+try{cur=localStorage.getItem(KEY+"-tab3")||cur;here=localStorage.getItem(KEY+"-here")||here;keep=localStorage.getItem(KEY+"-tela")!=="0"}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+"-tab3",cur);localStorage.setItem(KEY+"-here",here);localStorage.setItem(KEY+"-tela",keep?"1":"0")}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const wa=p=>p?"https://wa.me/55"+p.replace(/\D/g,""):"";
+const gm=(a,b)=>`https://www.google.com/maps/dir/?api=1&destination=${a},${b}&travelmode=driving`;
+const wz=(a,b)=>`https://waze.com/ul?ll=${a},${b}&navigate=yes`;
+const gq=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+" Indaiatuba SP");
+const all=R.flatMap(r=>r.c.map(c=>({r:r.k,c})));
+const nameOf=id=>{const a=all.find(x=>x.c[0]===id);if(a)return a.c[1];const x=X.find(x=>x[0]===id);return x?x[1]:id};
+const START={centro:["Centro de Indaiatuba",-23.0889,-47.2181]};
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 6371*2*Math.asin(Math.sqrt(x))*1.3};
+const pos=()=>{if(gps&&here==="gps")return["sua localização (GPS)",gps.lat,gps.lng];if(START[here])return START[here];const f=all.find(a=>a.c[0]===here);return f?[f.c[1],f.c[3],f.c[4]]:START.centro};
+const near=()=>{const p=pos();return all.filter(a=>!done[a.c[0]]).map(a=>({c:a.c,d:km(p[1],p[2],a.c[3],a.c[4])})).sort((x,y)=>x.d-y.d)};
+const kmt=d=>"~"+d.toFixed(1).replace(".",",")+" km";
+const mins=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const brl=v=>v?"R$ "+v.toLocaleString("pt-BR"):"";
+// ===== Roteirizador: janelas de horário + prioridade + melhoria 2-opt =====
+const SPEED=22; // km/h médio na cidade
+let cfg={ini:"",vis:15,fim:"18:00"};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY+"-cfg")||"{}"))}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem(KEY+"-cfg",JSON.stringify(cfg))}catch(e){}};
+function win(id,day){const h=H[id];if(!h)return day===0?null:[480,1080];const w=h[day];if(!w)return null;const[a,b]=w.split("-");return[mins(a),mins(b)]}
+const prio=c=>c[6]>=5000?25:c[6]>=1500?10:0;
+function simulate(seq,t0,lat,lng,day){
+  let t=t0,dist=0,steps=[];
+  for(const c of seq){const w=win(c[0],day);if(!w)return null;const d=km(lat,lng,c[3],c[4]);const arr=t+d/SPEED*60;const st=Math.max(arr,w[0]);if(st+cfg.vis>w[1])return null;steps.push({c,d,arr,st,w});dist+=d;t=st+cfg.vis;lat=c[3];lng=c[4]}
+  return{steps,dist,end:t};
+}
+function plan(){
+  const now=new Date(),day=now.getDay();
+  const t0=cfg.ini?mins(cfg.ini):now.getHours()*60+now.getMinutes();
+  const fim=mins(cfg.fim),p=pos();
+  let lat=p[1],lng=p[2],t=t0,left=all.filter(a=>!done[a.c[0]]).map(a=>a.c),seq=[];
+  while(left.length){
+    let best=null;
+    for(const c of left){
+      const w=win(c[0],day);if(!w)continue;
+      const d=km(lat,lng,c[3],c[4]),arr=t+d/SPEED*60,st=Math.max(arr,w[0]);
+      if(st+cfg.vis>w[1]||st>fim)continue;
+      const folga=w[1]-st-cfg.vis;
+      const score=(st-t)-prio(c)-Math.max(0,90-folga)*0.4;
+      if(!best||score<best.score)best={c,score,st};
+    }
+    if(!best)break;
+    seq.push(best.c);t=best.st+cfg.vis;lat=best.c[3];lng=best.c[4];left=left.filter(c=>c!==best.c);
+  }
+  // 2-opt: inverte trechos se encurtar o dia sem quebrar horários
+  let cur=simulate(seq,t0,p[1],p[2],day),imp=true,guard=0;
+  while(cur&&imp&&guard++<30){imp=false;
+    for(let i=0;i<seq.length-1;i++)for(let k=i+1;k<seq.length;k++){
+      const s2=seq.slice(0,i).concat(seq.slice(i,k+1).reverse(),seq.slice(k+1));
+      const r=simulate(s2,t0,p[1],p[2],day);
+      if(r&&r.end<cur.end-0.5){seq=s2;cur=r;imp=true}
+    }}
+  const fora=all.filter(a=>!done[a.c[0]]&&!seq.includes(a.c)).map(a=>a.c);
+  return{steps:cur?cur.steps:[],dist:cur?cur.dist:0,end:cur?cur.end:t0,t0,fora};
+}
+const mapsMulti=steps=>{const s=steps.slice(0,4);if(!s.length)return"#";const d=s[s.length-1].c,w=s.slice(0,-1).map(x=>x.c[3]+","+x.c[4]).join("|");return`https://www.google.com/maps/dir/?api=1&destination=${d[3]},${d[4]}${w?"&waypoints="+encodeURIComponent(w):""}&travelmode=driving`};
+function hours(id){
+  const h=H[id];if(!h)return"";
+  const now=new Date(),d=now.getDay(),t=now.getHours()*60+now.getMinutes(),w=h[d];
+  if(w){const[a,b]=w.split("-");if(t>=mins(a)&&t<mins(b))return`<div class="hr open">Aberto agora · fecha ${b==="23:59"?"meia-noite":b}</div>`;if(t<mins(a))return`<div class="hr closed">Fechado · abre hoje ${a}</div>`}
+  for(let i=1;i<=7;i++){const dd=(d+i)%7;if(h[dd])return`<div class="hr closed">Fechado · abre ${i===1?"amanhã":["dom","seg","ter","qua","qui","sex","sáb"][dd]} ${h[dd].split("-")[0]}</div>`}
+  return"";
+}
+function stat(id){const s=done[id];if(!s)return"";return`<span class="chip ${s.s}">${ST[s.s]}</span>${s.o?`<div class="obs">“${esc(s.o)}”</div>`:""}`}
+function resPanel(id){
+  if(openRes!==id)return"";
+  const o=done[id]?.o||"";
+  return`<div class="res"><input id="obs-${id}" placeholder="Observação (opcional)" value="${esc(o)}" aria-label="Observação">
+  <div class="row"><button class="bpos" data-st="pos" data-id="${id}">Positivou</button><button class="bvol" data-st="vol" data-id="${id}">Voltar depois</button><button class="bnao" data-st="nao" data-id="${id}">Não comprou</button></div>
+  ${done[id]?`<button class="undo" data-undo="${id}">Desfazer (voltar pra pendente)</button>`:""}</div>`;
+}
+const card=(c,i,isNext,d)=>`
+<div class="c${isNext?" next":""}${done[c[0]]?" st-"+done[c[0]].s:""}" id="c-${c[0]}">
+  <div class="top"><span class="n">${done[c[0]]?"✓":i}</span><div><h2>${STAR.has(c[0])?'<span class="star" title="Cliente grande">★</span> ':""}${esc(c[1])}</h2>
+  <div class="meta">${d!=null?`<b>${kmt(d)}</b> · `:""}Cód ${c[0]}${c[6]?" · "+brl(c[6]):""} · última compra há ${c[7]} d</div>
+  <div class="adr">${esc(c[2])}${c[5]?" · "+esc(c[5]):" · sem telefone"}</div>${hours(c[0])}${c[8]?`<div class="warn">${esc(c[8])}</div>`:""}${stat(c[0])}</div></div>
+  <div class="acts">
+    <a class="b go" href="${gm(c[3],c[4])}" target="_blank" rel="noopener">Maps</a>
+    <a class="b wz" href="${wz(c[3],c[4])}" target="_blank" rel="noopener">Waze</a>
+    ${c[5]?`<a class="b wa" href="${wa(c[5])}" target="_blank" rel="noopener">Zap</a>`:"<span></span>"}
+    <button class="b ck" data-res="${c[0]}">${done[c[0]]?"Mudar":"Resultado"}</button>
+  </div>${resPanel(c[0])}</div>`;
+
+function render(){
+  const tabs=document.getElementById("tabs");
+  tabs.innerHTML=`<button data-k="rota" aria-pressed="${cur==="rota"}">Roteiro do dia</button><button data-k="perto" aria-pressed="${cur==="perto"}">Mais perto</button>`+R.map(r=>`<button data-k="${r.k}" aria-pressed="${r.k===cur}">${r.t} · ${r.c.filter(c=>!done[c[0]]).length}</button>`).join("")+`<button data-k="sem" aria-pressed="${cur==="sem"}">Sem endereço · ${X.filter(x=>!done[x[0]]).length}</button>`;
+  const list=document.getElementById("list");
+  let nx=null;const N=near();
+  let PL=null;
+  if(cur==="rota"){
+    PL=plan();const st=PL.steps;
+    const opts=[["gps","Minha localização (GPS)"],["centro","Centro de Indaiatuba"],...all.map(a=>[a.c[0],a.c[1]])].map(([v,t])=>`<option value="${v}"${v===here?" selected":""}>${esc(t)}</option>`).join("");
+    list.innerHTML=`<h2 class="sec">Roteiro do dia</h2>
+    <p class="sub gpsline">${esc(gpsMsg)}</p>
+    <div class="sum"><div><b>${st.length}</b><span>visitas</span></div><div><b>${kmt(PL.dist).slice(1)}</b><span>de carro</span></div><div><b>${hhmm(PL.end)}</b><span>termina</span></div></div>
+    <p class="sub">Ordem montada pelo app: menor caminho, respeitando o horário de cada cliente e puxando antes os grandes (★) e os que fecham cedo.</p>
+    <label class="here">Saindo de: <select id="here">${opts}</select></label>
+    <div class="cfg"><label>Começo<input type="time" id="cfgIni" value="${cfg.ini}"></label><label>Min. por visita<input type="number" id="cfgVis" min="5" max="90" step="5" value="${cfg.vis}"></label><label>Encerrar às<input type="time" id="cfgFim" value="${cfg.fim}"></label></div>
+    ${st.length?`<a class="b go big" href="${mapsMulti(st)}" target="_blank" rel="noopener">Abrir as próximas ${Math.min(4,st.length)} paradas no Maps</a>`:""}`+
+    st.map((x,i)=>`<div class="tl"><span>${hhmm(x.st)}</span><small>${x.st>x.arr+1?"chega "+hhmm(x.arr)+" · espera abrir":kmt(x.d)}</small></div>`+card(x.c,i+1,i===0,null)).join("")+
+    (PL.fora.length?`<h2 class="sec">Não cabem hoje (${PL.fora.length})</h2><p class="sub">Fechados no horário que sobra ou passam do horário de encerrar. Ficam para o próximo dia.</p>`+PL.fora.map(c=>card(c,"·",false,null)).join(""):"")+
+    (all.some(a=>done[a.c[0]])?`<h2 class="sec">Já visitados</h2>`+all.filter(a=>done[a.c[0]]).sort((a,b)=>done[b.c[0]].t-done[a.c[0]].t).map(a=>card(a.c,"",false,null)).join(""):"");
+  }else if(cur==="perto"){
+    const opts=[["gps","Minha localização (GPS)"],["centro","Centro de Indaiatuba"],...all.map(a=>[a.c[0],a.c[1]])].map(([v,t])=>`<option value="${v}"${v===here?" selected":""}>${esc(t)}</option>`).join("");
+    list.innerHTML=`<h2 class="sec">Mais perto de você agora</h2><p class="sub gpsline">${esc(gpsMsg)}</p>
+    <label class="here">Estou em: <select id="here">${opts}</select></label>`+
+    (N.length?N.map((n,i)=>card(n.c,i+1,i===0,n.d)).join(""):`<p class="sub">Todos com endereço já foram visitados. Veja a aba "Sem endereço".</p>`)+
+    (all.some(a=>done[a.c[0]])?`<h2 class="sec">Já visitados hoje</h2>`+all.filter(a=>done[a.c[0]]).sort((a,b)=>done[b.c[0]].t-done[a.c[0]].t).map(a=>card(a.c,"",false,null)).join(""):"");
+  }else if(cur==="sem"){
+    list.innerHTML=`<h2 class="sec">Sem endereço no mapa</h2><p class="sub">Chame no WhatsApp e peça a localização, ou tente a busca no Maps.</p>`+X.map((x,i)=>`
+    <div class="c${done[x[0]]?" st-"+done[x[0]].s:""}">
+      <div class="top"><span class="n">${done[x[0]]?"✓":i+1}</span><div><h2>${STAR.has(x[0])?'<span class="star">★</span> ':""}${esc(x[1])}</h2>
+      <div class="meta">Cód ${x[0]}${x[3]?" · "+brl(x[3]):""} · última compra há ${x[4]} d</div>
+      <div class="adr">${esc(x[2])}</div>${x[5]?`<div class="warn">${esc(x[5])}</div>`:""}${stat(x[0])}</div></div>
+      <div class="acts">
+        <a class="b go" href="${gq(x[1])}" target="_blank" rel="noopener">Buscar</a>
+        <a class="b wa" href="${wa(x[2])}" target="_blank" rel="noopener">Zap</a>
+        <span></span>
+        <button class="b ck" data-res="${x[0]}">${done[x[0]]?"Mudar":"Resultado"}</button>
+      </div>${resPanel(x[0])}</div>`).join("");
+  }else{
+    const r=R.find(r=>r.k===cur);nx=r.c.find(c=>!done[c[0]]);
+    list.innerHTML=`<h2 class="sec">Rota ${r.t}</h2><p class="sub">${r.c.length} clientes, na ordem do caminho.</p>`+r.c.map((c,i)=>card(c,i+1,nx===c,null)).join("");
+  }
+  list.insertAdjacentHTML("beforeend",`<p class="note">★ = cliente grande. Horários do Google Maps — confira em feriados. Endereços localizados pelo nome; confira na chegada.</p>`);
+  // botão de baixo
+  const n=document.getElementById("next"),P=pos();
+  const atC=dwell?all.find(x=>x.c[0]===dwell.id):null;
+  const NN=atC?all.filter(x=>!done[x.c[0]]&&x.c[0]!==atC.c[0]).map(x=>({c:x.c,d:km(atC.c[3],atC.c[4],x.c[3],x.c[4])})).sort((x,y)=>x.d-y.d):N;
+  if(cur==="rota"&&!atC&&PL&&PL.steps.length){const x=PL.steps[0];n.href=gm(x.c[3],x.c[4]);n.innerHTML=`<span>➜ Próxima do roteiro: ${esc(x.c[1])}<small>${hhmm(x.st)} · ${kmt(x.d)}</small></span>`;n.style.display=""}
+  else if(NN.length&&cur!=="sem"){const c=NN[0].c;n.href=gm(c[3],c[4]);n.innerHTML=atC?`<span>➜ Depois daqui: ${esc(c[1])} · ${kmt(NN[0].d)}<small>você está em ${esc(atC.c[1])}</small></span>`:`<span>➜ Mais perto: ${esc(c[1])} · ${kmt(NN[0].d)}<small>de ${esc(P[0])}</small></span>`;n.style.display=""}
+  else if(cur==="sem"){n.style.display="none"}
+  else{n.removeAttribute("href");n.textContent="Tudo visitado 🎉";n.style.display=""}
+  // números
+  const ids=[...all.map(a=>a.c[0]),...X.map(x=>x[0])],tot=ids.length,cnt={pos:0,vol:0,nao:0,vis:0};
+  ids.forEach(i=>{if(done[i])cnt[done[i].s]++});
+  const pend=tot-cnt.pos-cnt.vol-cnt.nao-cnt.vis;
+  document.getElementById("prog").innerHTML=[["pos","#7fd3a1"],["vol","#e0a100"],["nao","#ff5c8a"],["vis","#8f7aa8"]].map(([k,c])=>`<i style="width:${cnt[k]/tot*100}%;background:${c}"></i>`).join("");
+  document.getElementById("stats").innerHTML=`<span><b>${cnt.pos}</b> positivados</span><span><b>${cnt.vol}</b> voltar</span><span><b>${cnt.nao}</b> não compraram</span><span><b>${pend}</b> pendentes</span>`;
+}
+function setStatus(id,s){
+  const o=(document.getElementById("obs-"+id)?.value||"").trim();
+  done[id]={s,t:Date.now(),o};
+  if(here!=="gps"&&all.some(a=>a.c[0]===id))here=id;
+  openRes=null;save();render();
+}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;openRes=null;save();render();scrollTo(0,0)});
+document.getElementById("list").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.res){openRes=openRes===b.dataset.res?null:b.dataset.res;render();document.getElementById("c-"+openRes)?.scrollIntoView({block:"center"});return}
+  if(b.dataset.st){setStatus(b.dataset.id,b.dataset.st);return}
+  if(b.dataset.undo){delete done[b.dataset.undo];openRes=null;save();render()}
+});
+document.getElementById("list").addEventListener("change",e=>{const id=e.target.id;
+  if(id==="here"){here=e.target.value;save();render();return}
+  if(id==="cfgIni"){cfg.ini=e.target.value;saveCfg();render()}
+  if(id==="cfgFim"){cfg.fim=e.target.value||"18:00";saveCfg();render()}
+  if(id==="cfgVis"){cfg.vis=Math.max(5,Math.min(90,+e.target.value||15));saveCfg();render()}
+});
+
+// resumo do dia
+function resumo(){
+  const d=new Date(),L=[`Resumo de visitas ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`];
+  const ids=[...all.map(a=>a.c[0]),...X.map(x=>x[0])];
+  for(const k of["pos","vol","nao","vis"]){
+    const g=ids.filter(i=>done[i]?.s===k);if(!g.length)continue;
+    L.push("",`${ST[k]} (${g.length}):`,...g.map(i=>`- ${nameOf(i)} (${i})${done[i].o?" — "+done[i].o:""}`));
+  }
+  const pend=ids.filter(i=>!done[i]).length;
+  L.push("",`Pendentes: ${pend} de ${ids.length}`);
+  return L.join("\n");
+}
+const dlg=document.getElementById("dlg");
+document.getElementById("resumoBtn").addEventListener("click",()=>{const t=resumo();document.getElementById("rtxt").value=t;document.getElementById("rwa").href="https://wa.me/?text="+encodeURIComponent(t);try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}});
+document.getElementById("rclose").addEventListener("click",()=>{try{dlg.close()}catch(e){dlg.removeAttribute("open")}});
+document.getElementById("rcopy").addEventListener("click",async e=>{const t=document.getElementById("rtxt");try{await navigator.clipboard.writeText(t.value);e.target.textContent="Copiado ✓"}catch(err){t.select();e.target.textContent="Selecionado"}});
+
+// tela acesa
+let wl=null;
+const keepOn=async()=>{try{if(keep&&"wakeLock" in navigator&&document.visibilityState==="visible")wl=await navigator.wakeLock.request("screen")}catch(e){}};
+const tb=document.getElementById("telaBtn");
+const paintTela=()=>{tb.setAttribute("aria-pressed",keep);tb.textContent=keep?"Tela acesa: ligada":"Tela acesa: desligada"};
+tb.addEventListener("click",async()=>{keep=!keep;save();paintTela();if(keep)keepOn();else{try{await wl?.release()}catch(e){}wl=null}});
+paintTela();
+
+render();
+
+// chegada no cliente (2 min = visitado)
+const RAIO=()=>Math.min(150,Math.max(70,acc));
+function checkDwell(){
+  if(!gps)return;
+  const c=all.filter(a=>!done[a.c[0]]).map(a=>({c:a.c,d:km(gps.lat,gps.lng,a.c[3],a.c[4])/1.3*1000})).sort((x,y)=>x.d-y.d)[0];
+  const box=document.getElementById("chk");
+  if(!c||c.d>RAIO()){if(dwell){dwell=null;render()}if(!box.classList.contains("ok"))box.hidden=true;return}
+  if(!dwell||dwell.id!==c.c[0]){dwell={id:c.c[0],t:Date.now()};try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}render()}
+  const s=Math.floor((Date.now()-dwell.t)/1000),f=Math.max(0,120-s);
+  if(f===0){const id=c.c[0];done[id]={s:"vis",t:Date.now(),o:""};dwell=null;openRes=id;save();box.hidden=false;box.className="chk ok";box.textContent="✓ "+c.c[1]+" visitado — toque em Positivou, Voltar ou Não comprou";try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}setTimeout(()=>{box.hidden=true;box.className="chk"},8000);render();return}
+  box.hidden=false;box.className="chk";box.textContent=`No cliente: ${c.c[1]} · marca sozinho em ${Math.floor(f/60)}:${String(f%60).padStart(2,"0")}`;
+}
+setInterval(checkDwell,1000);
+setInterval(()=>{if(document.activeElement?.tagName!=="INPUT"&&document.activeElement?.id!=="here"&&!openRes)render()},60000);
+keepOn();
+const onPos=p=>{const first=!gps;gps={lat:p.coords.latitude,lng:p.coords.longitude};acc=p.coords.accuracy;gpsMsg=`GPS ativo · precisão de ${Math.round(acc)} m · fique 2 min no cliente e ele marca sozinho`;const t=Date.now();if(first||t-lastR>15000){lastR=t;if(document.activeElement?.id!=="here"&&document.activeElement?.tagName!=="INPUT")render()}else{const g=document.querySelector(".gpsline");if(g)g.textContent=gpsMsg}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;keepOn();try{navigator.geolocation.getCurrentPosition(p=>{onPos(p);checkDwell();render()},()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:15000})}catch(e){}});
+if(navigator.geolocation){navigator.geolocation.watchPosition(onPos,err=>{gpsMsg=err.code===1?"GPS bloqueado: libere a localização para este site no cadeado ao lado do endereço.":"Não consegui o GPS agora. Escolha abaixo onde você está.";if(here==="gps")here="centro";render()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}else{gpsMsg="Este navegador não tem GPS.";here="centro";render()}
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
+}
+
+const ENC={"s":"QJfw2dxCjhUe2F784TUO4Q==","i":"roe1lp/UiVURr38L","d":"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"};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function abrir(pin){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(ENC.s),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(ENC.i)},k,b64(ENC.d));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const PK="rota-pin";
+async function tentar(pin,lembrar){
+  try{const {R,X}=await abrir(pin);if(lembrar){try{localStorage.setItem(PK,pin)}catch(e){}}document.getElementById("gate").remove();app(R,X);return true}catch(e){return false}
+}
+document.getElementById("gform").addEventListener("submit",async e=>{e.preventDefault();const p=document.getElementById("pin").value.trim();document.getElementById("gerr").textContent="Abrindo…";if(!await tentar(p,document.getElementById("lembrar").checked)){document.getElementById("gerr").textContent="Senha errada";document.getElementById("pin").value=""}});
+(async()=>{let s=null;try{s=localStorage.getItem(PK)}catch(e){}if(s&&await tentar(s,false))return;try{localStorage.removeItem(PK)}catch(e){}document.getElementById("pin").focus()})();
+</script>
+</body>
+</html>
