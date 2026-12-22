@@ -42,7 +42,7 @@ header{background:#0f766e;color:#fff;border-bottom:0;padding:calc(10px + env(saf
 .top .tt{flex:1;display:grid}
 .top h1{font-size:17px}
 .top small{color:#cdeae6;font-size:12px}
-.top .lg{width:30px;height:30px;flex:none}
+.top .lg{width:36px;height:36px;flex:none}
 header button.sm,header button.sm.pri{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#fff}
 .prog{display:flex;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden;max-width:720px;margin:8px auto 0}
 .prog i{display:block;height:100%}
@@ -108,12 +108,23 @@ dialog{border:0;border-radius:16px;padding:16px;max-width:560px;width:calc(100% 
 dialog::backdrop{background:rgba(17,24,39,.5)}
 dialog h2{font-size:18px;margin-bottom:10px}
 .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sline{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin:0 2px 10px}
+.sline b{color:var(--ink);font-weight:700}
+.hero .nm{font-size:22px}
+.lbl b.big{font-size:18px;color:var(--pri)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;cursor:pointer;border-bottom:1px dashed var(--mut)}
+.nxt{width:100%;justify-content:space-between;margin-bottom:12px;background:var(--pri-l);border-color:transparent;color:var(--ink);min-height:52px}
+.nxt span{font-size:12px;color:var(--mut);font-weight:500}.nxt b{flex:1;text-align:left;margin-left:10px}
+.after{display:grid;gap:2px;padding:4px 4px 12px}
+.after div{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--line)}
+.after div b{color:var(--ink);min-width:3em}.after div span{flex:1;color:var(--ink)}.after .lk{justify-self:start;font-size:13px}
+.dt summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--pri)}
 .bar{height:6px;background:#eef0f3;border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri);width:0}
 </style>
 </head>
 <body>
 <div id="gate"><form id="gform" autocomplete="off">
-  <div class="logo"><svg style="width:84px;height:84px" viewBox="0 0 100 100"><path d="M50 89 C38 73 22 61 22 42 A28 28 0 1 1 78 42 C78 61 62 73 50 89 Z" fill="#fff"/><g transform="translate(50 42) rotate(-14) scale(.56) translate(-50 -55)" fill="#0f766e"><path d="M50 25 C53.6 25 56 28.5 56 33 L56.5 41 C68 33 84 40 92 63 C82 53 68 50 56.5 53 L55.5 62 L60 86 L50 71 L40 86 L44.5 62 L43.5 53 C32 50 18 53 8 63 C16 40 32 33 43.5 41 L44 33 C44 28.5 46.4 25 50 25 Z"/></g></svg></div>
+  <div class="logo"><svg style="width:88px;height:88px" viewBox="0 0 100 100"><g transform="translate(50 50) rotate(-14) scale(0.95) translate(-50 -54)" fill="#fff"><path d="M50 22 C54.5 22 57.5 26 57.5 31 L58 39 C71 29 88 37 95 62 C84 55 71 54 58 56.5 L57 64 L63 85 L50 74 L37 85 L43 64 L42 56.5 C29 54 16 55 5 62 C12 37 29 29 42 39 L42.5 31 C42.5 26 45.5 22 50 22 Z"/></g></svg></div>
   <h1>Apus Rota</h1>
   <p>Digite a senha de acesso</p>
   <input type="password" id="pin" inputmode="numeric" maxlength="12" aria-label="Senha de acesso" autocomplete="off">
@@ -123,7 +134,7 @@ dialog h2{font-size:18px;margin-bottom:10px}
 </form></div>
 <header>
   <div class="top">
-    <svg class="lg" viewBox="0 0 100 100"><path d="M50 89 C38 73 22 61 22 42 A28 28 0 1 1 78 42 C78 61 62 73 50 89 Z" fill="#fff"/><g transform="translate(50 42) rotate(-14) scale(.56) translate(-50 -55)" fill="#0f766e"><path d="M50 25 C53.6 25 56 28.5 56 33 L56.5 41 C68 33 84 40 92 63 C82 53 68 50 56.5 53 L55.5 62 L60 86 L50 71 L40 86 L44.5 62 L43.5 53 C32 50 18 53 8 63 C16 40 32 33 43.5 41 L44 33 C44 28.5 46.4 25 50 25 Z"/></g></svg><div class="tt"><h1>Apus Rota</h1><small id="sub">—</small></div>
+    <svg class="lg" viewBox="0 0 100 100"><g transform="translate(50 50) rotate(-14) scale(0.95) translate(-50 -54)" fill="#fff"><path d="M50 22 C54.5 22 57.5 26 57.5 31 L58 39 C71 29 88 37 95 62 C84 55 71 54 58 56.5 L57 64 L63 85 L50 74 L37 85 L43 64 L42 56.5 C29 54 16 55 5 62 C12 37 29 29 42 39 L42.5 31 C42.5 26 45.5 22 50 22 Z"/></g></svg><div class="tt"><h1>Apus Rota</h1><small id="sub">—</small></div>
     <button class="sm" id="resumoBtn">Resumo</button>
     <button class="sm" id="telaBtn" aria-pressed="true" title="Manter a tela acesa">Tela</button>
   </div>
@@ -177,12 +188,12 @@ const H={
 const IMP={
  // lê o PDF e devolve linhas de células usando a posição das colunas do cabeçalho
  async pdfRows(pdfjs,data){
-  const doc=await pdfjs.getDocument({data}).promise;let cols=null,meta="";const rows=[];
+  const doc=await pdfjs.getDocument({data}).promise;let cols=null,meta="";const rows=[],linhas=[];
   for(let p=1;p<=doc.numPages;p++){
     const tc=await (await doc.getPage(p)).getTextContent(),L={};
     for(const it of tc.items){if(!it.str.trim())continue;const y=Math.round(it.transform[5]/3)*3;(L[y]=L[y]||[]).push({x:it.transform[4],s:it.str})}
     for(const y of Object.keys(L).map(Number).sort((a,b)=>b-a)){
-      const its=L[y].sort((a,b)=>a.x-b.x),txt=its.map(i=>i.s).join(" ").replace(/\s+/g," ").trim();
+      const its=L[y].sort((a,b)=>a.x-b.x),txt=its.map(i=>i.s).join(" ").replace(/\s+/g," ").trim();linhas.push(its.map(i=>i.s).join("  ").trim());
       if(!meta&&/·\s*mês/i.test(txt))meta=txt;
       const up=txt.toUpperCase();
       if(/CLIENTE/.test(up)&&/TELEFONE/.test(up)){const f=w=>{const i=its.find(i=>i.s.toUpperCase().includes(w));return i?i.x:null};cols={cod:f("CÓD")??f("COD")??0,cli:f("CLIENTE"),cid:f("CIDADE"),tel:f("TELEFONE"),val:f("COMPRAVA"),ult:f("ÚLTIMA")??f("ULTIMA")};continue}
@@ -192,7 +203,9 @@ const IMP={
       rows.push(c);
     }
   }
-  return{meta,rows:rows.map(IMP.norm).filter(Boolean)};
+  const R=rows.map(IMP.norm).filter(Boolean);
+  if(!R.length){const t=IMP.text(linhas.join("\n"));return{meta,rows:t.rows}}
+  return{meta,rows:R};
  },
  norm(c){
   const cod=(c.cod||"").match(/\d{3,7}/);if(!cod)return null;
@@ -242,7 +255,7 @@ const gnear=(q,a,b)=>`https://www.google.com/maps/search/${encodeURIComponent(q)
 const ico={go:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.5l7 18-7-3.8-7 3.8z"/></svg>',wa:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-3.9-1z"/></svg>',wz:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17a8 8 0 1114 0H5z"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>'};
 
 // ===== carteira: nunca apaga =====
-let base=ld(KEY+"-base",null),falta=ld(KEY+"-falta",null),posMes=ld(KEY+"-posmes",{});
+let base=ld(KEY+"-base",null),falta=ld(KEY+"-falta",null),posMes=ld(KEY+"-posmes",{}),listas=ld(KEY+"-listas",{});
 if(!base){base={};
   for(const r of R)for(const c of r.c)base[c[0]]={cod:c[0],nome:c[1],cid:"Indaiatuba/SP",adr:c[2],lat:c[3],lng:c[4],tel:c[5],val:c[6],dias:c[7],warn:c[8]||"",geo:"ok",hist:[]};
   for(const x of X)base[x[0]]={cod:x[0],nome:x[1],cid:x[0]==="65327"?"Salto/SP":"Indaiatuba/SP",adr:"",lat:null,lng:null,tel:x[2],val:x[3],dias:x[4],warn:x[5]||"",geo:"none",hist:[]};
@@ -264,21 +277,22 @@ sugerirDias(false);
 const inFalta=id=>falta.cods.includes(id);
 const isPos=id=>!inFalta(id)||!!posMes[id];
 // ===== estado do dia =====
-let done=ld(KEY+"-dia",{}),prosp=ld(KEY+"-prosp",[]),cfg=Object.assign({ini:"",vis:15,fim:"18:00",so:"hoje"},ld(KEY+"-cfg",{}));
+let done=ld(KEY+"-dia",{}),prosp=ld(KEY+"-prosp",[]),cfg=Object.assign({ini:"",vis:15,fim:"18:00",so:"hoje",inat:false},ld(KEY+"-cfg",{}));
 const DAY=new Date().toDateString();
 for(const k in done)if(new Date(done[k].t).toDateString()!==DAY)delete done[k];
 let cur=ld(KEY+"-tab","agora"),here=ld(KEY+"-here","gps"),keep=ld(KEY+"-tela",true),atual=ld(KEY+"-atual",null);
 if(atual&&!done[atual])atual=null;
 let dwell=null,acc=50,gps=null,gpsMsg="Procurando GPS…",lastR=0,exp=null,volOpen=null,lastAt=null,q="",cartDia=(()=>{const d=new Date().getDay();return d>=1&&d<=5?d:9})(),planCache=null,impMsg="";
-const save=()=>{sv(KEY+"-base",base);sv(KEY+"-falta",falta);sv(KEY+"-posmes",posMes);sv(KEY+"-dia",done);sv(KEY+"-prosp",prosp);sv(KEY+"-cfg",cfg);sv(KEY+"-tab",cur);sv(KEY+"-here",here);sv(KEY+"-tela",keep);sv(KEY+"-atual",atual)};
+const save=()=>{sv(KEY+"-listas",listas);sv(KEY+"-base",base);sv(KEY+"-falta",falta);sv(KEY+"-posmes",posMes);sv(KEY+"-dia",done);sv(KEY+"-prosp",prosp);sv(KEY+"-cfg",cfg);sv(KEY+"-tab",cur);sv(KEY+"-here",here);sv(KEY+"-tela",keep);sv(KEY+"-atual",atual)};
 save();
 const B=id=>base[id];
 const located=b=>!!b&&b.lat!=null;
 const isVol=id=>done[id]?.s==="vol";
+const isInat=id=>!!base[id]?.inat;
 const pendente=id=>inFalta(id)&&!posMes[id]&&(!done[id]||isVol(id));
 const hojeDia=()=>{const d=new Date().getDay();return d>=1&&d<=5?d:0};
 const doDia=b=>cfg.so==="todos"||!hojeDia()||b.dia===hojeDia()||isVol(b.cod);
-const pool=()=>Object.values(base).filter(b=>located(b)&&pendente(b.cod)&&doDia(b));
+const pool=()=>Object.values(base).filter(b=>located(b)&&pendente(b.cod)&&doDia(b)&&(!b.inat||cfg.inat));
 const START={centro:["Centro de Indaiatuba",-23.0889,-47.2181]};
 const pos=()=>{if(gps&&here==="gps")return["sua localização",gps.lat,gps.lng];if(START[here])return START[here];const b=B(here);return located(b)?[b.nome,b.lat,b.lng]:START.centro};
 const isStar=b=>b.val>=5000;
@@ -312,12 +326,12 @@ const mapsMulti=st=>{const s=st.slice(0,4);if(!s.length)return"#";const d=s[s.le
 
 // ===== peças =====
 const codl=(id,big)=>`<span class="cod${big?" big":""}">Código <b>${esc(id)}</b><button class="sm" data-copy="${esc(id)}">Copiar</button></span>`;
-const tagSt=b=>{const d=done[b.cod];if(d)return`<span class="tag ${d.s==="pos"?"ok":d.s==="vol"?"vol":d.s==="nao"?"nao":""}">${d.s==="vol"?"volta "+hhmm(d.ret):ST[d.s]}</span>`;if(isPos(b.cod))return`<span class="tag ok">Positivado</span>`;return""};
+const tagSt=b=>{if(b.inat&&!done[b.cod])return`<span class="tag nao">Inativo</span>`;const d=done[b.cod];if(d)return`<span class="tag ${d.s==="pos"?"ok":d.s==="vol"?"vol":d.s==="nao"?"nao":""}">${d.s==="vol"?"volta "+hhmm(d.ret):ST[d.s]}</span>`;if(isPos(b.cod))return`<span class="tag ok">Positivado</span>`;return""};
 function statusBlock(id){
   const d=done[id];
   return`<div class="sts"><button class="s-pos${d?.s==="pos"?" on":""}" data-st="pos" data-id="${id}">Positivou</button><button class="s-vol${d?.s==="vol"?" on":""}" data-vol="${id}">Voltar</button><button class="s-nao${d?.s==="nao"?" on":""}" data-st="nao" data-id="${id}">Não comprou</button></div>
   ${volOpen===id?`<div class="vt"><p>Voltar quando?</p>${[[30,"30 min"],[60,"1 h"],[120,"2 h"],["fim","Fim do dia"]].map(([v,t])=>`<button class="sm" data-st="vol" data-id="${id}" data-ret="${v}">${t}</button>`).join("")}</div>`:""}
-  <input class="obs" id="obs-${id}" placeholder="Observação (opcional)" value="${esc(d?.o||"")}" aria-label="Observação">
+  <input class="obs" id="obs-${id}" placeholder="+ observação (opcional)" value="${esc(d?.o||"")}" aria-label="Observação">
   ${d?`<button class="lk" data-undo="${id}">Desfazer</button>`:""}`;
 }
 const histBlock=b=>b.hist?.length?`<div class="hist">${b.hist.slice(-4).reverse().map(h=>`<div><b>${new Date(h.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</b><span>${ST[h.s]}${h.o?" · "+esc(h.o):""}</span></div>`).join("")}</div>`:"";
@@ -343,52 +357,53 @@ function row(b,left,right){
 const prospChips=(lat,lng)=>`<div class="chips">${CATS.map(c=>`<a class="btn sm" href="${gnear(c,lat,lng)}" target="_blank" rel="noopener">${c[0].toUpperCase()+c.slice(1)}</a>`).join("")}</div>`;
 
 // ===== telas =====
-function kpis(){
-  const cods=falta.cods,tot=cods.length||1,pz=cods.filter(i=>posMes[i]).length;
-  const hj=Object.keys(done).length,vol=Object.keys(done).filter(isVol).length,rest=cods.filter(pendente).length;
-  return`<div class="card kpis"><div><b>${Math.round(pz/tot*100)}%</b><span>positivação</span></div><div><b>${hj}</b><span>visitas hoje</span></div><div><b>${vol}</b><span>retornos</span></div><div><b>${rest}</b><span>pendentes</span></div></div>`;
+function resumoLinha(){
+  const hd=hojeDia(),P=plan(),feitos=Object.keys(done).filter(i=>!isVol(i)).length,cods=falta.cods,pz=cods.filter(i=>posMes[i]).length;
+  return`<div class="sline"><span><b>${feitos}</b> visitas hoje</span><span><b>${P.steps.length}</b> faltam${hd&&cfg.so==="hoje"?" ("+DIAS[hd]+")":""}</span><span><b>${pz}/${cods.length}</b> positivados no mês</span></div>`;
 }
+function kpis(){return resumoLinha()}
 function vAgora(){
   const a=atual?B(atual):dwell?B(dwell.id):null;
   if(a){
     const cnt=dwell&&dwell.id===a.cod&&(!done[a.cod]||isVol(a.cod)),f=cnt?Math.max(0,DWELL-Math.floor((Date.now()-dwell.t)/1000)):0;
     const nx=pool().filter(b=>b.cod!==a.cod).map(b=>({b,d:km(a.lat,a.lng,b.lat,b.lng)})).sort((x,y)=>x.d-y.d)[0];
-    return kpis()+`<div class="card pad">
-      <div class="at"><span>${cnt?"No cliente":"Visita registrada"}</span><span class="cd">${cnt?`marca em ${Math.floor(f/60)}:${String(f%60).padStart(2,"0")}`:"escolha o resultado"}</span></div>
+    return resumoLinha()+`<div class="card pad hero">
+      <div class="at"><span>${cnt?"Você está no cliente":"Visita registrada"}</span><span class="cd">${cnt?`marca em ${Math.floor(f/60)}:${String(f%60).padStart(2,"0")}`:"escolha o resultado"}</span></div>
       <div class="nm">${isStar(a)?'<span class="star">★</span> ':""}${esc(a.nome)}</div>${codl(a.cod,true)}
-      <div class="meta">${a.val?`<span><b>${brl(a.val)}</b> comprava</span>`:""}${a.dias?`<span>última compra há <b>${a.dias} d</b></span>`:""}${a.tel?`<span>${esc(a.tel)}</span>`:""}</div>
-      ${hours(a.cod)}${a.warn?`<div class="warn">${esc(a.warn)}</div>`:""}${histBlock(a)}
+      <div class="meta">${a.val?`<span><b>${brl(a.val)}</b> comprava</span>`:""}${a.dias?`<span>última há <b>${a.dias} d</b></span>`:""}</div>
+      ${a.warn?`<div class="warn">${esc(a.warn)}</div>`:""}${a.inat?`<div class="warn" style="color:var(--nao)">Cadastro inativo — visita de reativação</div>`:""}
       ${statusBlock(a.cod)}
-      ${done[a.cod]&&!isVol(a.cod)?`<button class="lk" data-fechar="1" style="margin-left:14px">Fechar</button>`:""}
+      ${histBlock(a)}
+      ${done[a.cod]&&!isVol(a.cod)?`<button class="lk" data-fechar="1">Fechar e ir pro próximo</button>`:""}
     </div>
-    ${nx?`<h2 class="sec">Depois daqui</h2><div class="list">${row(nx.b,null,kmt(nx.d))}</div>`:""}
-    <h2 class="sec">Prospectar aqui perto</h2><div class="card pad"><p class="sub" style="margin:0">Abra no Maps os comércios em volta e registre na aba Prospectar.</p>${prospChips(a.lat,a.lng)}</div>`;
+    ${nx?`<a class="btn nxt" href="${gm(nx.b.lat,nx.b.lng)}" target="_blank" rel="noopener"><span>Depois daqui</span><b>${esc(nx.b.nome)}</b><span>${kmt(nx.d)} ›</span></a>`:""}
+    <details class="card pad dt"><summary>Prospectar aqui em volta</summary>${prospChips(a.lat,a.lng)}</details>`;
   }
   const P=plan(),st=P.steps;
   if(!st.length){
     const p=pos(),n=pool().map(b=>({b,d:km(p[1],p[2],b.lat,b.lng)})).sort((x,y)=>x.d-y.d)[0];
-    if(!n)return kpis()+`<div class="card empty"><h2 style="font-size:17px;color:var(--ink)">Nada pendente${cfg.so==="hoje"&&hojeDia()?" para "+DIAS[hojeDia()]:""}</h2><p>Veja a Carteira ou, no Roteiro, escolha “Todos os dias”.</p></div>`;
-    return kpis()+next(n.b,null,n.d,"Mais perto (fora do horário)",[]);
+    if(!n)return resumoLinha()+`<div class="card empty"><h2 style="font-size:17px;color:var(--ink)">Tudo feito${cfg.so==="hoje"&&hojeDia()?" para "+DIAS[hojeDia()]:""} 👏</h2><p>Mande o Resumo. Quer adiantar? No Roteiro, escolha “Todos os dias”.</p></div>`;
+    return resumoLinha()+next(n.b,null,n.d,"Mais perto (fora do horário)",[]);
   }
-  return kpis()+next(st[0].b,st[0],st[0].d,"Próxima visita",st.slice(1,5));
+  return resumoLinha()+next(st[0].b,st[0],st[0].d,`Próxima visita · ${1+Object.keys(done).filter(i=>!isVol(i)).length} de ${Object.keys(done).filter(i=>!isVol(i)).length+st.length}`,st.slice(1,4));
 }
 function next(b,s,d,lbl,after){
-  return`<div class="card pad">
-    <div class="lbl"><span><span class="dot${isVol(b.cod)?" vol":""}"></span> ${isVol(b.cod)?"Retorno":lbl}</span><b>${s?hhmm(s.st):""}</b></div>
-    <div class="nm">${isStar(b)?'<span class="star">★</span> ':""}${esc(b.nome)}</div>${codl(b.cod)}
-    <div class="meta"><span><b>${kmt(d)}</b></span>${b.val?`<span><b>${brl(b.val)}</b> comprava</span>`:""}<span>${esc(short(b.adr))}</span></div>
+  return`<div class="card pad hero">
+    <div class="lbl"><span><span class="dot${isVol(b.cod)?" vol":""}"></span> ${isVol(b.cod)?"Retorno":lbl}</span><b class="big">${s?hhmm(s.st):""}</b></div>
+    <div class="nm">${isStar(b)?'<span class="star">★</span> ':""}${esc(b.nome)}</div>
+    <div class="meta" style="margin-bottom:2px"><span>Cód <b class="mono" data-copy="${esc(b.cod)}">${esc(b.cod)}</b></span><span><b>${kmt(d)}</b></span>${b.val?`<span><b>${brl(b.val)}</b></span>`:""}<span>${esc(short(b.adr))}</span></div>
     ${hours(b.cod)}${b.warn?`<div class="warn">${esc(b.warn)}</div>`:""}${s&&s.st>s.arr+1?`<div class="warn">Chega ${hhmm(s.arr)} · espera abrir</div>`:""}
     ${actsBlock(b)}
   </div>
-  ${after.length?`<h2 class="sec">Na sequência</h2><div class="list">${after.map(x=>row(x.b,hhmm(x.st),kmt(x.d))).join("")}</div>`:""}
-  ${lastAt&&Date.now()-lastAt.t<20*60000?`<h2 class="sec">Prospectar perto de ${esc(lastAt.n)}</h2><div class="card pad">${prospChips(lastAt.lat,lastAt.lng)}</div>`:""}`;
+  ${after.length?`<div class="after">${after.map(x=>`<div><b>${hhmm(x.st)}</b><span>${esc(x.b.nome)}</span><small>${kmt(x.d)}</small></div>`).join("")}<button class="lk" data-go="rota">Ver roteiro completo ›</button></div>`:""}
+  ${lastAt&&Date.now()-lastAt.t<20*60000?`<details class="card pad dt"><summary>Prospectar perto de ${esc(lastAt.n)}</summary>${prospChips(lastAt.lat,lastAt.lng)}</details>`:""}`;
 }
 function vRota(){
   const P=plan(),st=P.steps,hd=hojeDia();
   const opts=[["gps","Minha localização (GPS)"],["centro","Centro de Indaiatuba"],...Object.values(base).filter(located).map(b=>[b.cod,b.nome])].map(([v,t])=>`<option value="${v}"${v===here?" selected":""}>${esc(t)}</option>`).join("");
   return`<h2 class="sec">Roteiro${hd&&cfg.so==="hoje"?" de "+DIAS[hd]:" do dia"}<small>${st.length} visitas · ${kmt(P.dist)} · até ${hhmm(P.end)}</small></h2>
   <div class="card pad">
-    <div class="seg"><button data-so="hoje" aria-pressed="${cfg.so==="hoje"}">Só clientes de ${hd?DIAS[hd]:"hoje"}</button><button data-so="todos" aria-pressed="${cfg.so==="todos"}">Todos os dias</button></div>
+    <div class="seg"><button data-so="hoje" aria-pressed="${cfg.so==="hoje"}">Só clientes de ${hd?DIAS[hd]:"hoje"}</button><button data-so="todos" aria-pressed="${cfg.so==="todos"}">Todos os dias</button><button data-inat="${cfg.inat?0:1}" aria-pressed="${cfg.inat}">${cfg.inat?"Com":"Sem"} inativos</button></div>
     <label class="fld">Saindo de<select id="here">${opts}</select></label>
     <div class="cfg" style="margin-top:8px"><label>Começo<input type="time" id="cfgIni" value="${cfg.ini}"></label><label>Min/visita<input type="number" id="cfgVis" min="5" max="90" step="5" value="${cfg.vis}"></label><label>Encerrar<input type="time" id="cfgFim" value="${cfg.fim}"></label></div>
     ${st.length?`<a class="btn pri" style="width:100%;margin-top:10px" href="${mapsMulti(st)}" target="_blank" rel="noopener">${ico.go}Abrir as próximas ${Math.min(4,st.length)} paradas no Maps</a>`:""}
@@ -402,12 +417,12 @@ function vCart(){
   const cnt=d=>A.filter(b=>d===0?(!b.dia||!located(b)):b.dia===d&&located(b)).length;
   let L;
   if(qq){const dig=qq.replace(/\D/g,"");L=A.filter(b=>b.nome.toLowerCase().includes(qq)||b.cod.includes(qq)||(b.adr||"").toLowerCase().includes(qq)||(dig.length>=4&&(b.tel||"").replace(/\D/g,"").includes(dig)))}
-  else L=A.filter(b=>cartDia===9||(cartDia===0?(!b.dia||!located(b)):b.dia===cartDia&&located(b)));
+  else L=A.filter(b=>cartDia===9||(cartDia===8?b.inat:cartDia===0?(!b.dia||!located(b)):b.dia===cartDia&&located(b)));
   L.sort((a,b)=>(isPos(a.cod)-isPos(b.cod))||(b.val-a.val));
   const pz=A.filter(b=>isPos(b.cod)).length;
   return`<h2 class="sec">Carteira<small>${A.length} clientes · ${pz} positivados</small></h2>
   <input id="busca" type="search" placeholder="Buscar por nome, código ou telefone" value="${esc(q)}" aria-label="Buscar cliente">
-  ${qq?"":`<div class="seg" style="margin-top:10px">${[1,2,3,4,5].map(d=>`<button data-cd="${d}" aria-pressed="${cartDia===d}">${DIAS[d]} · ${cnt(d)}</button>`).join("")}<button data-cd="0" aria-pressed="${cartDia===0}">Sem dia/local · ${cnt(0)}</button><button data-cd="9" aria-pressed="${cartDia===9}">Todos · ${A.length}</button></div>`}
+  ${qq?"":`<div class="seg" style="margin-top:10px">${[1,2,3,4,5].map(d=>`<button data-cd="${d}" aria-pressed="${cartDia===d}">${DIAS[d]} · ${cnt(d)}</button>`).join("")}<button data-cd="0" aria-pressed="${cartDia===0}">Sem dia/local · ${cnt(0)}</button><button data-cd="8" aria-pressed="${cartDia===8}">Inativos · ${A.filter(b=>b.inat).length}</button><button data-cd="9" aria-pressed="${cartDia===9}">Todos · ${A.length}</button></div>`}
   ${L.length?`<div class="list" style="margin-top:${qq?10:0}px">${L.map(b=>row(b,null,b.val?brl(b.val):"")).join("")}</div>`:`<div class="card empty">Nenhum cliente aqui.</div>`}
   <div class="card pad"><div class="lbl"><span>Dias da semana</span></div><p class="sub" style="margin:4px 0 8px">O app sugeriu os dias agrupando os clientes por região. Para mudar um cliente, abra ele. Para refazer tudo:</p><button class="sm" id="redias">Refazer sugestão de dias</button></div>`;
 }
@@ -425,22 +440,26 @@ function vProsp(){
   </div>
   ${prosp.length?`<h2 class="sec">Registrados<small>${prosp.length}</small></h2><div class="list">${prosp.slice().reverse().map(x=>`<div class="row"><div style="display:flex;gap:12px;padding:10px 14px;align-items:center"><span class="n" style="flex:1;display:grid"><b>${esc(x.n)}</b><small>${esc(x.k)} · ${PST[x.s]}${x.o?" · "+esc(x.o):""} · ${new Date(x.t).toLocaleDateString("pt-BR")}</small></span>${x.lat?`<a class="btn sm" href="${gm(x.lat,x.lng)}" target="_blank" rel="noopener">Ir</a>`:""}</div></div>`).join("")}</div>`:""}`;
 }
+const TIPOS={cart:{t:"Carteira completa",d:"Todos os seus clientes. Atualiza dados e adiciona os novos; não muda status."},falta:{t:"Falta positivar",d:"Quem ainda não comprou no mês. Vira o roteiro; quem sair da lista fica como Positivado."},inat:{t:"Cadastros inativos",d:"Cadastros que não estão mais comprando/liberados. Ficam marcados como Inativo e saem do roteiro."}};
+let impTipo="falta";
 function vImp(){
-  const sem=Object.values(base).filter(b=>!located(b)).length;
-  return`<h2 class="sec">Importar lista nova</h2>
-  <div class="card pad"><div class="lbl"><span>Lista atual</span><b>${falta.cods.length} clientes</b></div><div style="margin:4px 0 2px;font-weight:600">${esc(falta.meta||"—")}</div><div class="meta"><span>importada em ${new Date(falta.t).toLocaleDateString("pt-BR")}</span><span>carteira: ${Object.keys(base).length} clientes</span></div></div>
+  const sem=Object.values(base).filter(b=>!located(b)).length,A=Object.values(base);
+  const info=k=>{const l=k==="falta"?{n:falta.cods.length,t:falta.t}:listas[k];return l?`${l.n} clientes · ${new Date(l.t).toLocaleDateString("pt-BR")}`:"ainda não importada"};
+  return`<h2 class="sec">Listas<small>carteira: ${A.length} clientes</small></h2>
+  <div class="list">${Object.entries(TIPOS).map(([k,v])=>`<div class="row"><button class="hd" data-tipo="${k}" aria-pressed="${impTipo===k}"><span class="n"><b>${impTipo===k?"● ":""}${v.t}</b><small>${info(k)}</small></span><span class="r">${impTipo===k?'<span class="tag pri">selecionada</span>':""}</span></button></div>`).join("")}</div>
   <div class="card pad">
-    <p class="sub" style="margin:0 0 10px">Escolha o PDF “Falta positivar”. Ninguém é apagado: os novos entram na carteira e quem saiu da lista fica como <b>Positivado</b>, com todo o histórico.</p>
+    <div style="font-weight:600;margin-bottom:2px">Importar: ${TIPOS[impTipo].t}</div>
+    <p class="sub" style="margin:0 0 10px">${TIPOS[impTipo].d} Ninguém é apagado da carteira.</p>
     <label class="btn pri" style="width:100%">Escolher PDF<input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden></label>
-    <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--pri);font-weight:600">Ou colar a lista como texto</summary>
-      <textarea id="txtIn" placeholder="Uma linha por cliente: código; nome; telefone; cidade&#10;Ex: 55770; Tropical Atacado; (19) 99597-2284; Indaiatuba/SP" style="margin-top:8px"></textarea>
+    <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--pri);font-weight:600">Ou colar como texto</summary>
+      <textarea id="txtIn" placeholder="Uma linha por cliente, começando pelo código.&#10;Ex: 55770; Tropical Atacado; (19) 99597-2284; Indaiatuba/SP" style="margin-top:8px"></textarea>
       <button class="pri" id="txtBtn" style="width:100%;margin-top:8px">Importar texto</button></details>
     <div id="impOut" style="margin-top:10px;font-size:14px">${impMsg}</div>
   </div>
-  <div class="card pad"><div class="lbl"><span>Clientes sem localização</span><b>${sem}</b></div>
-  <p class="sub" style="margin:4px 0 10px">O app tenta achar pelo nome num mapa gratuito (OpenStreetMap). Vem como “aproximado”: na visita, toque em “Corrigir pra onde estou”.</p>
+  <div class="card pad"><div class="lbl"><span>Sem localização</span><b>${sem}</b></div>
+  <p class="sub" style="margin:4px 0 10px">Tenta achar pelo nome no OpenStreetMap (vem como “aproximado”). Na visita, use “Corrigir pra onde estou”.</p>
   <button id="geoBtn" ${sem?"":"disabled"}>Procurar localizações</button><div class="bar" id="geoBar" hidden><i></i></div><div id="geoOut" class="sub" style="margin:8px 0 0"></div></div>
-  <div class="card pad"><div class="lbl"><span>Backup da carteira</span></div><p class="sub" style="margin:4px 0 10px">Copie e guarde no seu WhatsApp. Serve pra passar a carteira pra outro celular.</p>
+  <div class="card pad"><div class="lbl"><span>Backup da carteira</span></div><p class="sub" style="margin:4px 0 10px">Guarde no seu WhatsApp. Serve pra passar tudo pra outro celular.</p>
   <div class="r3" style="grid-template-columns:1fr 1fr"><button id="bkCopy">Copiar backup</button><button id="bkLoad">Restaurar backup</button></div></div>`;
 }
 function render(){
@@ -467,7 +486,9 @@ function setStatus(id,s,ret){
 // ===== eventos =====
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;exp=null;save();render();scrollTo(0,0)});
 $("list").addEventListener("click",e=>{
+  const m=e.target.closest(".mono");if(m){(async()=>{try{await navigator.clipboard.writeText(m.dataset.copy);toast("Código "+m.dataset.copy+" copiado")}catch(err){toast("Código "+m.dataset.copy)}})();return}
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.go){cur=d.go;save();render();scrollTo(0,0);return}
   if(d.copy){(async()=>{try{await navigator.clipboard.writeText(d.copy);b.textContent="Copiado"}catch(err){b.textContent=d.copy}})();return}
   if(d.fechar){atual=null;save();render();return}
   if(d.exp){exp=exp===d.exp?null:d.exp;volOpen=null;render();$("r-"+d.exp)?.scrollIntoView({block:"nearest"});return}
@@ -475,6 +496,8 @@ $("list").addEventListener("click",e=>{
   if(d.st){setStatus(d.id,d.st,d.ret);return}
   if(d.undo){delete done[d.undo];delete posMes[d.undo];const bb=B(d.undo);if(bb)bb.hist=(bb.hist||[]).filter(h=>new Date(h.t).toDateString()!==DAY);planCache=null;save();render();return}
   if(d.so){cfg.so=d.so;planCache=null;save();render();return}
+  if(d.tipo){impTipo=d.tipo;impMsg="";render();return}
+  if(d.inat){cfg.inat=d.inat==="1";planCache=null;save();render();return}
   if(d.cd){cartDia=+d.cd;render();return}
   if(d.fix){if(!gps){toast("Sem GPS agora");return}const bb=B(d.fix);bb.lat=gps.lat;bb.lng=gps.lng;bb.geo="ok";if(!bb.dia)bb.dia=hojeDia()||1;planCache=null;save();render();toast("Localização salva: "+bb.nome);return}
   if(d.ps){const n=$("pNome").value.trim();if(!n){$("pNome").focus();toast("Escreva o nome do comércio");return}prosp.push({n,k:$("pTipo").value,o:$("pObs").value.trim(),s:d.ps,t:Date.now(),lat:gps?.lat,lng:gps?.lng});save();render();toast("Prospect salvo: "+n);return}
@@ -504,16 +527,21 @@ function aplicar(r,orig){
   if(!r.rows.length){impMsg=`<span style="color:var(--nao)">Nenhum cliente encontrado no ${orig}.</span>`;render();return}
   let novos=0,conh=0;
   for(const x of r.rows){const b=base[x.cod];
-    if(b){conh++;Object.assign(b,{nome:x.nome||b.nome,cid:x.cid||b.cid,tel:x.tel||b.tel,val:x.val||b.val,dias:x.dias||b.dias,ult:x.ult||b.ult})}
+    if(b){conh++;Object.assign(b,{nome:x.nome&&x.nome.length>2?x.nome:b.nome,cid:x.cid||b.cid,tel:x.tel||b.tel,val:x.val||b.val,dias:x.dias||b.dias,ult:x.ult||b.ult})}
     else{novos++;base[x.cod]={cod:x.cod,nome:x.nome||("Cliente "+x.cod),cid:x.cid||"",adr:"",lat:null,lng:null,tel:x.tel,val:x.val,dias:x.dias,ult:x.ult,warn:"",geo:"none",hist:[],dia:null}}}
-  const nova=[...new Set(r.rows.map(x=>x.cod))];
-  const sairam=falta.cods.filter(c=>!nova.includes(c)).length;
-  const mOld=((falta.meta||"").match(/mês\s+(\S+)/)||[])[1],mNew=((r.meta||"").match(/mês\s+(\S+)/)||[])[1];
-  if(mOld&&mNew&&mOld!==mNew)posMes={};
-  for(const c of nova)delete posMes[c];
-  falta={meta:r.meta||falta.meta,cods:nova,t:Date.now()};
+  const nova=[...new Set(r.rows.map(x=>x.cod))];let extra="";
+  if(impTipo==="falta"){
+    const sairam=falta.cods.filter(c=>!nova.includes(c)).length;
+    const mOld=((falta.meta||"").match(/mês\s+(\S+)/)||[])[1],mNew=((r.meta||"").match(/mês\s+(\S+)/)||[])[1];
+    if(mOld&&mNew&&mOld!==mNew)posMes={};
+    for(const c of nova)delete posMes[c];
+    falta={meta:r.meta||falta.meta,cods:nova,t:Date.now()};extra=` · ${sairam} saíram (ficam como positivados)`;
+  }else if(impTipo==="inat"){
+    for(const b of Object.values(base))b.inat=nova.includes(b.cod);
+    listas.inat={n:nova.length,t:Date.now()};extra=` · ${nova.length} marcados como Inativo`;
+  }else{listas.cart={n:nova.length,t:Date.now(),meta:r.meta||""}}
   sugerirDias(false);planCache=null;save();
-  impMsg=`<b style="color:var(--ok)">Lista importada.</b> ${nova.length} na lista · ${conh} já conhecidos · ${novos} novos · ${sairam} saíram (ficam como positivados).${novos?" Toque em “Procurar localizações” para os novos.":""}`;
+  impMsg=`<b style="color:var(--ok)">${TIPOS[impTipo].t} importada.</b> ${nova.length} clientes · ${conh} já conhecidos · ${novos} novos${extra}.${novos?" Toque em “Procurar localizações” para os novos.":""}`;
   render();
 }
 async function geocodificar(){
@@ -574,7 +602,7 @@ if(navigator.geolocation){navigator.geolocation.watchPosition(onPos,err=>{gpsMsg
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
 }
 
-const ENC={"s":"iKCC364rHVVv5Epp4oK3Cg==","i":"A0YahJSLWnnehgkW","d":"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"};
+const ENC={"s":"C09NShO4uuFtaiJlmAqYJQ==","i":"3IVdr18IpDS5S66g","d":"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"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function abrir(pin){
   const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
