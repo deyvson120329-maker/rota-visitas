@@ -3,48 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rota de visitas · falta positivar</title>
-<meta name="theme-color" content="#1a0f1f">
+<title>Rota de visitas</title>
+<meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f2f7,#1a0f1f);--card:light-dark(#fff,#26182c);--ink:light-dark(#1a0f1f,#fff);--mut:light-dark(#6b5a72,#bba9c4);--rose:#ff8fa3;--dusk:#8f7aa8;--ok:light-dark(#2f7d4f,#7fd3a1);--line:light-dark(#e6dcea,#3a2842)}
+:root{--bg:#f4f4f1;--card:#fff;--ink:#111;--mut:#4a4a4a;--line:#d6d6d0;--go:#ffd23f;--goink:#111;--ok:#0f7a3d;--vol:#b86e00;--nao:#c0182d;--wa:#1faa59;--star:#d99a00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
-h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
-button,a.b{font:600 15px Inter,sans-serif;min-height:44px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;text-decoration:none;color:inherit}
-:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+:where(button,a.b){font:700 16px Inter,sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;text-decoration:none;color:inherit;background:var(--card)}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:#1a0f1f;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 16px}
-header h1{font-size:32px;font-weight:300}
-header p{margin:6px 0 0;color:#bba9c4;font-size:14px}
-.bar{height:8px;border-radius:8px;background:#3a2842;margin-top:12px;overflow:hidden;display:flex}
-.bar i{display:block;height:100%}
-.stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px;color:#ddd}
-.stats b{color:#fff}
-.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.tools button{background:#3a2842;color:#fff;font-size:14px;min-height:40px}
-.tools button[aria-pressed=true]{background:var(--rose);color:#1a0f1f}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
-.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-</style>
-<style>
-#gate{position:fixed;inset:0;background:#1a0f1f;color:#fff;z-index:50;display:grid;place-items:center;padding:24px}
+#gate{position:fixed;inset:0;background:#111;color:#fff;z-index:50;display:grid;place-items:center;padding:24px}
 #gate form{width:100%;max-width:340px;display:grid;gap:12px;text-align:center}
-#gate h1{font-size:30px;font-weight:300}
-#gate p{color:#bba9c4;margin:0;font-size:15px}
-#gate input[type=password]{font:600 28px Inter,sans-serif;letter-spacing:.4em;text-align:center;min-height:60px;border-radius:14px;border:0;padding:0 10px}
-#gate label{font-size:15px;color:#ddd;display:flex;gap:8px;justify-content:center;align-items:center}
+#gate h1{font-size:32px}
+#gate p{color:#ccc;margin:0}
+#gate input[type=password]{font:700 28px Inter,sans-serif;letter-spacing:.4em;text-align:center;min-height:60px;border-radius:14px;border:0;padding:0 10px}
+#gate label{color:#ddd;display:flex;gap:8px;justify-content:center;align-items:center}
 #gate label input{width:22px;height:22px}
-#gate button{background:#ff8fa3;color:#1a0f1f;min-height:54px;font-size:17px}
-#gerr{color:#ff8fa3;min-height:1.4em}
+#gate button{background:var(--go);color:#111;min-height:56px;font-size:18px}
+#gerr{color:var(--go);min-height:1.4em}
 </style>
 <div id="gate"><form id="gform" autocomplete="off">
   <h1>Rota de visitas</h1>
@@ -54,94 +39,128 @@ header p{margin:6px 0 0;color:#bba9c4;font-size:14px}
   <button type="submit">Entrar</button>
   <div id="gerr" role="alert"></div>
 </form></div>
-<header>
-  <h1>Falta positivar</h1>
-  <p>402 · dez/26 — aperte o botão de baixo e siga</p>
-  <div class="bar" id="prog"></div>
-  <div class="stats" id="stats"></div>
-  <div class="tools">
-    <button id="resumoBtn">Resumo do dia</button>
-    <button id="telaBtn" aria-pressed="true">Tela acesa</button>
-  </div>
-</header>
-<nav class="tabs" id="tabs"></nav>
 
 <style>
-main{max-width:720px;margin:0 auto;padding:12px 16px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.c.next{border:2px solid var(--rose)}
-.c.st-pos{border-color:var(--ok);opacity:.7}
-.c.st-nao,.c.st-vis{opacity:.6}
-.top{display:flex;gap:10px;align-items:flex-start}
-.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--dusk);color:#fff;display:grid;place-items:center;font:700 14px Inter}
-.c h2{font-size:19px;font-weight:600}
-.star{color:#e0a100}
-.meta{color:var(--mut);font-size:14px;margin-top:2px}
-.adr{font-size:14px;margin:6px 0 0;color:var(--mut)}
-.warn{font-size:13px;color:#c2185b;margin-top:4px}
-.hr{font-size:13px;font-weight:600;margin-top:4px}
-.hr.open{color:var(--ok)}.hr.closed{color:#c2185b}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;margin-top:6px}
-.chip.pos{background:var(--ok);color:#fff}.chip.vol{background:#e0a100;color:#1a0f1f}.chip.nao{background:#c2185b;color:#fff}.chip.vis{background:var(--dusk);color:#fff}
-.obs{font-size:14px;color:var(--mut);margin-top:4px;font-style:italic}
-.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.go{background:var(--rose);color:#1a0f1f}
-.wz{background:#33ccff;color:#06283d}
-.wa{background:#25d366;color:#062b16}
-.ck{background:transparent;border:1px solid var(--line)!important}
-.res{margin-top:10px;display:grid;gap:8px}
-.res .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.res .row button{font-size:14px;padding:0 6px}
-.bpos{background:var(--ok);color:#fff}.bvol{background:#e0a100;color:#1a0f1f}.bnao{background:#c2185b;color:#fff}
-.res input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
-.undo{background:transparent;color:var(--mut);font-size:14px;text-decoration:underline;min-height:36px}
-.sec{font-size:22px;margin:18px 0 4px}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.sum b{display:block;font:700 26px "Inter Tight",Inter,sans-serif}.sum span{font-size:13px;color:var(--mut)}
-.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.cfg label{font-size:13px;color:var(--mut);display:grid;gap:4px}
-.cfg input{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;width:100%}
-.big{width:100%;min-height:52px;margin-bottom:14px}
-.tl{display:flex;align-items:baseline;gap:8px;margin:4px 2px 6px}.tl span{font:700 18px "Inter Tight",Inter,sans-serif}.tl small{color:var(--mut);font-size:13px}
-.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
-.note{color:var(--mut);font-size:13px;margin:18px 0}
-.here{display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:14px}
-.here select{flex:1;font:16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+header{background:#111;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;flex:1}
+.pill{background:#2a2a2a;color:#fff;font-size:14px;min-height:40px;padding:0 12px}
+.pill[aria-pressed=true]{background:var(--go);color:#111}
+.prog{display:flex;height:6px;background:#2a2a2a;width:100%;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%}
+.stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#ccc;width:100%}
+.stats b{color:#fff}
+.gps{font-size:13px;color:#bbb;width:100%}
+</style>
+<header>
+  <h1>Rota de visitas</h1>
+  <button class="pill" id="resumoBtn">Resumo</button>
+  <button class="pill" id="telaBtn" aria-pressed="true">Tela acesa</button>
+  <div class="prog" id="prog"></div>
+  <div class="stats" id="stats"></div>
+  <div class="gps" id="gpsline">Procurando GPS…</div>
+</header>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:14px 16px}
+/* modo rua */
+.now{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:18px}
+.now .lbl{font-size:14px;font-weight:700;text-transform:none;color:var(--mut)}
+.now h2{font-size:30px;margin:6px 0 8px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.big3 div{text-align:center}.big3 b{display:block;font:800 24px "Inter Tight",Inter,sans-serif}.big3 span{font-size:13px;color:var(--mut)}
+.ir{width:100%;min-height:66px;font-size:22px;background:var(--go);color:var(--goink);border:2px solid var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.sec2{border:1px solid var(--line)}
+.bpos{background:var(--ok);color:#fff}.bvol{background:var(--vol);color:#fff}.bnao{background:var(--nao);color:#fff}
+.bwa{background:var(--wa);color:#fff}
+.big{min-height:64px;font-size:17px}
+input.obs,select.inp,input.inp{font:17px Inter,sans-serif;min-height:50px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;width:100%;margin-top:10px}
+.at{background:#e8f6ec;border:2px solid var(--ok);border-radius:14px;padding:10px 12px;font-weight:700;color:var(--ok);margin-bottom:12px}
+.after{margin-top:16px}
+.after h3{font-size:16px;color:var(--mut);margin-bottom:6px}
+.mini{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.mini b{font-family:"Inter Tight",Inter,sans-serif;min-width:3.2em}
+.prosp{background:#fff7d6;border:2px solid #e6c34a;border-radius:16px;padding:14px;margin-top:16px}
+.prosp h3{font-size:18px;margin-bottom:4px}
+.prosp p{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{min-height:44px;background:#fff;border:2px solid var(--ink);font-size:15px}
+.hr{font-size:15px;font-weight:700}.hr.open{color:var(--ok)}.hr.closed{color:var(--nao)}
+.warn{font-size:15px;color:var(--nao);font-weight:600;margin-top:4px}
+.star{color:var(--star)}
+.done-msg{text-align:center;padding:30px 10px}
+.cod{display:flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:14px;padding:8px 8px 8px 14px;margin:8px 0}
+.cod span{font-size:13px;color:#bbb}.cod b{flex:1;font:800 30px "Inter Tight",Inter,sans-serif;letter-spacing:.06em}
+.cod button{min-height:44px}
 </style>
 <main id="list"></main>
 
 <style>
-.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:9}
-.dock a{width:100%;max-width:720px;margin:0 auto;display:flex;min-height:58px;font-size:17px;background:var(--ink);color:var(--bg);text-align:center}
-.dock small{display:block;font-weight:400;font-size:13px;opacity:.8}
-.chk{position:fixed;left:16px;right:16px;bottom:96px;max-width:688px;margin:0 auto;background:var(--rose);color:#1a0f1f;font-weight:600;padding:12px 14px;border-radius:12px;z-index:10;text-align:center}
-.chk.ok{background:#2f7d4f;color:#fff}
-.chk[hidden]{display:none}
-dialog{border:0;border-radius:16px;padding:18px;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#0008}
-dialog h2{font-size:22px;margin-bottom:10px}
-dialog textarea{width:100%;min-height:240px;font:14px/1.45 Inter,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
-dialog .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-dialog .row a,dialog .row button{font-size:14px}
-.gray{background:var(--line);color:var(--ink)}
+/* listas compactas */
+.sec{font-size:24px;margin:20px 0 6px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.it.st-pos{border-left:8px solid var(--ok)}.it.st-vol{border-left:8px solid var(--vol)}.it.st-nao{border-left:8px solid var(--nao)}.it.st-vis{border-left:8px solid #777}
+.it>button.hd{width:100%;justify-content:flex-start;text-align:left;border-radius:0;padding:12px 14px;gap:12px;min-height:64px;background:transparent;font-weight:400}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 15px Inter}
+.hd .nm{flex:1;display:grid}
+.hd .nm b{font:700 18px "Inter Tight",Inter,sans-serif}
+.hd .nm small{font-size:14px;color:var(--mut)}
+.hd .rt{font:800 17px "Inter Tight",Inter,sans-serif;text-align:right;white-space:nowrap}
+.hd .rt small{display:block;font:600 13px Inter;color:var(--mut)}
+.det{padding:0 14px 14px;border-top:1px solid var(--line)}
+.det .ln{font-size:15px;margin-top:10px;color:var(--mut)}
+.det .ln b{color:var(--ink)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff;margin-top:8px}
+.chip.pos{background:var(--ok)}.chip.vol{background:var(--vol)}.chip.nao{background:var(--nao)}.chip.vis{background:#777}
+.obsv{font-style:italic;color:var(--mut);font-size:15px;margin-top:4px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.go{background:var(--go);color:#111;border:2px solid var(--ink)}
+.wz{background:#33ccff;color:#06283d}
+.gray{background:#e9e9e4;color:var(--ink)}
+.undo{background:transparent;color:var(--mut);text-decoration:underline;min-height:40px;font-weight:600}
+.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cfg label{font-size:13px;color:var(--mut);display:grid;gap:4px;font-weight:600}
+.cfg input,.here select{font:16px Inter,sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 8px;width:100%}
+.here{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:10px}
+.wide{width:100%;margin-bottom:12px}
+.note{color:var(--mut);font-size:13px;margin:18px 0}
 </style>
-<div class="chk" id="chk" role="status" hidden></div>
-<div class="dock"><a class="b" id="next" href="#" target="_blank" rel="noopener"></a></div>
+
+<style>
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:#111;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:9}
+nav.bot button{background:transparent;color:#bbb;font-size:13px;min-height:56px;flex-direction:column;gap:2px;border-radius:12px;padding:0 2px}
+nav.bot button svg{width:24px;height:24px}
+nav.bot button[aria-pressed=true]{background:#2a2a2a;color:var(--go)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:688px;margin:0 auto;background:#111;color:#fff;font-weight:700;padding:14px;border-radius:14px;z-index:10;text-align:center;border:2px solid var(--go)}
+.toast.ok{background:var(--ok);border-color:var(--ok)}
+.toast[hidden]{display:none}
+dialog{border:0;border-radius:18px;padding:18px;max-width:560px;width:calc(100% - 32px);background:#fff;color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:22px;margin-bottom:10px}
+dialog textarea{width:100%;min-height:260px;font:15px/1.45 Inter,sans-serif;border-radius:12px;border:2px solid var(--line);padding:10px}
+</style>
+<div class="toast" id="toast" role="status" hidden></div>
+<nav class="bot" id="nav">
+  <button data-k="agora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 19-7-4-7 4z"/></svg>Agora</button>
+  <button data-k="rota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 000-8H10a4 4 0 010-8h6"/></svg>Roteiro</button>
+  <button data-k="perto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>Perto</button>
+  <button data-k="prosp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4M11 8v6M8 11h6"/></svg>Prospectar</button>
+  <button data-k="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Todos</button>
+</nav>
 <dialog id="dlg">
   <h2>Resumo do dia</h2>
   <textarea id="rtxt" aria-label="Texto do resumo"></textarea>
-  <div class="row">
-    <a class="b wa" id="rwa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    <button class="b go" id="rcopy">Copiar</button>
-    <button class="b gray" id="rclose">Fechar</button>
+  <div class="row3">
+    <a class="b bwa" id="rwa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="go" id="rcopy">Copiar</button>
+    <button class="gray" id="rclose">Fechar</button>
   </div>
 </dialog>
 
 <script>
 function app(R,X){
-const STAR=new Set(["55770","40881","60192","42974","42951","47167","42964","42880","51871"]);
-// horários (Google Maps), índice 0=domingo … 6=sábado; "" = fechado
 const H={
 "55770":["08:00-12:00","08:00-18:00","08:00-18:00","08:00-18:00","08:00-18:00","08:00-18:00","08:00-12:00"],
 "42974":["","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00","10:30-15:00"],
@@ -170,34 +189,48 @@ const H={
 "43013":["06:30-13:00","06:30-20:00","06:30-20:00","06:30-20:00","06:30-20:00","06:30-20:00","07:00-20:00"],
 "43661":["08:00-13:00","08:00-14:00","08:00-14:00","08:00-14:00","08:00-14:00","08:00-14:00","08:00-14:00"]
 };
+const STAR=new Set(["55770","40881","60192","42974","42951","47167","42964","42880","51871"]);
 const KEY="rota-falta-positivar-dez26";
 const ST={pos:"Positivou",vol:"Voltar depois",nao:"Não comprou",vis:"Visitado"};
-let dwell=null,acc=50,gps=null,gpsMsg="Procurando GPS…",lastR=0,openRes=null;
-let done={},cur="rota",here="gps",keep=true;
-try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-for(const k in done){if(done[k]===true)done[k]={s:"vis",t:Date.now()}}
-try{cur=localStorage.getItem(KEY+"-tab3")||cur;here=localStorage.getItem(KEY+"-here")||here;keep=localStorage.getItem(KEY+"-tela")!=="0"}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+"-tab3",cur);localStorage.setItem(KEY+"-here",here);localStorage.setItem(KEY+"-tela",keep?"1":"0")}catch(e){}};
+const PST={int:"Interessado",cad:"Quer cadastro",sem:"Sem interesse"};
+const CATS=["padaria","mercearia","mini mercado","bar","restaurante","lanchonete","açougue","hortifruti"];
+let atual=null,dwell=null,acc=50,gps=null,gpsMsg="Procurando GPS…",lastR=0,exp=null,lastAt=null;
+let done={},prosp=[],cur="agora",here="gps",keep=true,cfg={ini:"",vis:15,fim:"18:00"};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+done=ld(KEY,{});for(const k in done){if(done[k]===true)done[k]={s:"vis",t:Date.now()}}
+prosp=ld(KEY+"-prosp",[]);atual=ld(KEY+"-atual",null);cfg=Object.assign(cfg,ld(KEY+"-cfg",{}));
+try{cur=localStorage.getItem(KEY+"-tab4")||cur;here=localStorage.getItem(KEY+"-here")||here;keep=localStorage.getItem(KEY+"-tela")!=="0"}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+"-prosp",JSON.stringify(prosp));localStorage.setItem(KEY+"-cfg",JSON.stringify(cfg));localStorage.setItem(KEY+"-tab4",cur);localStorage.setItem(KEY+"-here",here);localStorage.setItem(KEY+"-tela",keep?"1":"0");localStorage.setItem(KEY+"-atual",JSON.stringify(atual))}catch(e){}};
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const wa=p=>p?"https://wa.me/55"+p.replace(/\D/g,""):"";
 const gm=(a,b)=>`https://www.google.com/maps/dir/?api=1&destination=${a},${b}&travelmode=driving`;
 const wz=(a,b)=>`https://waze.com/ul?ll=${a},${b}&navigate=yes`;
 const gq=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+" Indaiatuba SP");
+const gnear=(q,a,b)=>`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${a},${b},17z`;
 const all=R.flatMap(r=>r.c.map(c=>({r:r.k,c})));
-const nameOf=id=>{const a=all.find(x=>x.c[0]===id);if(a)return a.c[1];const x=X.find(x=>x[0]===id);return x?x[1]:id};
+const byId=id=>all.find(x=>x.c[0]===id)?.c;
+const nameOf=id=>{const c=byId(id);if(c)return c[1];const x=X.find(x=>x[0]===id);return x?x[1]:id};
 const START={centro:["Centro de Indaiatuba",-23.0889,-47.2181]};
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 6371*2*Math.asin(Math.sqrt(x))*1.3};
-const pos=()=>{if(gps&&here==="gps")return["sua localização (GPS)",gps.lat,gps.lng];if(START[here])return START[here];const f=all.find(a=>a.c[0]===here);return f?[f.c[1],f.c[3],f.c[4]]:START.centro};
+const pos=()=>{if(gps&&here==="gps")return["sua localização",gps.lat,gps.lng];if(START[here])return START[here];const f=byId(here);return f?[f[1],f[3],f[4]]:START.centro};
 const near=()=>{const p=pos();return all.filter(a=>!done[a.c[0]]).map(a=>({c:a.c,d:km(p[1],p[2],a.c[3],a.c[4])})).sort((x,y)=>x.d-y.d)};
-const kmt=d=>"~"+d.toFixed(1).replace(".",",")+" km";
+const kmt=d=>d.toFixed(1).replace(".",",")+" km";
 const mins=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
 const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 const brl=v=>v?"R$ "+v.toLocaleString("pt-BR"):"";
-// ===== Roteirizador: janelas de horário + prioridade + melhoria 2-opt =====
-const SPEED=22; // km/h médio na cidade
-let cfg={ini:"",vis:15,fim:"18:00"};
-try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY+"-cfg")||"{}"))}catch(e){}
-const saveCfg=()=>{try{localStorage.setItem(KEY+"-cfg",JSON.stringify(cfg))}catch(e){}};
+const today=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+
+// ===== horários =====
+function hours(id){
+  const h=H[id];if(!h)return"";
+  const now=new Date(),d=now.getDay(),t=today(),w=h[d];
+  if(w){const[a,b]=w.split("-");if(t>=mins(a)&&t<mins(b))return`<div class="hr open">Aberto agora · fecha ${b==="23:59"?"meia-noite":b}</div>`;if(t<mins(a))return`<div class="hr closed">Fechado · abre hoje ${a}</div>`}
+  for(let i=1;i<=7;i++){const dd=(d+i)%7;if(h[dd])return`<div class="hr closed">Fechado · abre ${i===1?"amanhã":["dom","seg","ter","qua","qui","sex","sáb"][dd]} ${h[dd].split("-")[0]}</div>`}
+  return"";
+}
+// ===== roteirizador =====
+const SPEED=22;
 function win(id,day){const h=H[id];if(!h)return day===0?null:[480,1080];const w=h[day];if(!w)return null;const[a,b]=w.split("-");return[mins(a),mins(b)]}
 const prio=c=>c[6]>=5000?25:c[6]>=1500?10:0;
 function simulate(seq,t0,lat,lng,day){
@@ -205,189 +238,203 @@ function simulate(seq,t0,lat,lng,day){
   for(const c of seq){const w=win(c[0],day);if(!w)return null;const d=km(lat,lng,c[3],c[4]);const arr=t+d/SPEED*60;const st=Math.max(arr,w[0]);if(st+cfg.vis>w[1])return null;steps.push({c,d,arr,st,w});dist+=d;t=st+cfg.vis;lat=c[3];lng=c[4]}
   return{steps,dist,end:t};
 }
+let planCache=null;
 function plan(){
-  const now=new Date(),day=now.getDay();
-  const t0=cfg.ini?mins(cfg.ini):now.getHours()*60+now.getMinutes();
-  const fim=mins(cfg.fim),p=pos();
+  const p=pos(),key=JSON.stringify([p[1].toFixed(3),p[2].toFixed(3),Object.keys(done).length,cfg,Math.floor(today()/5)]);
+  if(planCache&&planCache.key===key)return planCache;
+  const day=new Date().getDay(),t0=cfg.ini?mins(cfg.ini):today(),fim=mins(cfg.fim);
   let lat=p[1],lng=p[2],t=t0,left=all.filter(a=>!done[a.c[0]]).map(a=>a.c),seq=[];
   while(left.length){
     let best=null;
-    for(const c of left){
-      const w=win(c[0],day);if(!w)continue;
-      const d=km(lat,lng,c[3],c[4]),arr=t+d/SPEED*60,st=Math.max(arr,w[0]);
-      if(st+cfg.vis>w[1]||st>fim)continue;
-      const folga=w[1]-st-cfg.vis;
-      const score=(st-t)-prio(c)-Math.max(0,90-folga)*0.4;
-      if(!best||score<best.score)best={c,score,st};
-    }
-    if(!best)break;
-    seq.push(best.c);t=best.st+cfg.vis;lat=best.c[3];lng=best.c[4];left=left.filter(c=>c!==best.c);
+    for(const c of left){const w=win(c[0],day);if(!w)continue;const d=km(lat,lng,c[3],c[4]),arr=t+d/SPEED*60,st=Math.max(arr,w[0]);if(st+cfg.vis>w[1]||st>fim)continue;const folga=w[1]-st-cfg.vis;const score=(st-t)-prio(c)-Math.max(0,90-folga)*0.4;if(!best||score<best.score)best={c,score,st}}
+    if(!best)break;seq.push(best.c);t=best.st+cfg.vis;lat=best.c[3];lng=best.c[4];left=left.filter(c=>c!==best.c);
   }
-  // 2-opt: inverte trechos se encurtar o dia sem quebrar horários
-  let cur=simulate(seq,t0,p[1],p[2],day),imp=true,guard=0;
-  while(cur&&imp&&guard++<30){imp=false;
-    for(let i=0;i<seq.length-1;i++)for(let k=i+1;k<seq.length;k++){
-      const s2=seq.slice(0,i).concat(seq.slice(i,k+1).reverse(),seq.slice(k+1));
-      const r=simulate(s2,t0,p[1],p[2],day);
-      if(r&&r.end<cur.end-0.5){seq=s2;cur=r;imp=true}
-    }}
-  const fora=all.filter(a=>!done[a.c[0]]&&!seq.includes(a.c)).map(a=>a.c);
-  return{steps:cur?cur.steps:[],dist:cur?cur.dist:0,end:cur?cur.end:t0,t0,fora};
+  let r=simulate(seq,t0,p[1],p[2],day),imp=true,g=0;
+  while(r&&imp&&g++<30){imp=false;for(let i=0;i<seq.length-1;i++)for(let k=i+1;k<seq.length;k++){const s2=seq.slice(0,i).concat(seq.slice(i,k+1).reverse(),seq.slice(k+1));const r2=simulate(s2,t0,p[1],p[2],day);if(r2&&r2.end<r.end-0.5){seq=s2;r=r2;imp=true}}}
+  planCache={key,steps:r?r.steps:[],dist:r?r.dist:0,end:r?r.end:t0,fora:all.filter(a=>!done[a.c[0]]&&!seq.includes(a.c)).map(a=>a.c)};
+  return planCache;
 }
 const mapsMulti=steps=>{const s=steps.slice(0,4);if(!s.length)return"#";const d=s[s.length-1].c,w=s.slice(0,-1).map(x=>x.c[3]+","+x.c[4]).join("|");return`https://www.google.com/maps/dir/?api=1&destination=${d[3]},${d[4]}${w?"&waypoints="+encodeURIComponent(w):""}&travelmode=driving`};
-function hours(id){
-  const h=H[id];if(!h)return"";
-  const now=new Date(),d=now.getDay(),t=now.getHours()*60+now.getMinutes(),w=h[d];
-  if(w){const[a,b]=w.split("-");if(t>=mins(a)&&t<mins(b))return`<div class="hr open">Aberto agora · fecha ${b==="23:59"?"meia-noite":b}</div>`;if(t<mins(a))return`<div class="hr closed">Fechado · abre hoje ${a}</div>`}
-  for(let i=1;i<=7;i++){const dd=(d+i)%7;if(h[dd])return`<div class="hr closed">Fechado · abre ${i===1?"amanhã":["dom","seg","ter","qua","qui","sex","sáb"][dd]} ${h[dd].split("-")[0]}</div>`}
-  return"";
+
+// ===== peças =====
+const codBox=id=>`<div class="cod"><span>Código</span><b>${id}</b><button class="gray" data-copy="${id}">Copiar</button></div>`;
+const statusBtns=id=>`<input class="obs" id="obs-${id}" placeholder="Observação (opcional)" value="${esc(done[id]?.o||"")}" aria-label="Observação">
+<div class="row3"><button class="bpos big" data-st="pos" data-id="${id}">Positivou</button><button class="bvol big" data-st="vol" data-id="${id}">Voltar</button><button class="bnao big" data-st="nao" data-id="${id}">Não comprou</button></div>
+${done[id]?`<button class="undo" data-undo="${id}">Desfazer (voltar pra pendente)</button>`:""}`;
+const prospBox=(lat,lng,title)=>`<div class="prosp"><h3>${title}</h3><p>Toque e veja no Google Maps os comércios desse tipo ao redor. Achou um bom? Registre na aba Prospectar.</p>
+<div class="chips">${CATS.map(q=>`<a class="b" href="${gnear(q,lat,lng)}" target="_blank" rel="noopener">${q[0].toUpperCase()+q.slice(1)}</a>`).join("")}</div></div>`;
+function item(c,num,right,sub){
+  const id=c[0],s=done[id],open=exp===id;
+  return`<div class="it${s?" st-"+s.s:""}" id="it-${id}">
+  <button class="hd" data-exp="${id}" aria-expanded="${open}"><span class="num">${s?"✓":num}</span>
+  <span class="nm"><b>${STAR.has(id)?'<span class="star">★</span> ':""}${esc(c[1])}</b><small>Cód ${id} · ${sub||esc(c[2].split(" - ").pop())}</small></span>
+  <span class="rt">${right||""}</span></button>
+  ${open?`<div class="det">
+    ${s?`<span class="chip ${s.s}">${ST[s.s]}</span>${s.o?`<div class="obsv">“${esc(s.o)}”</div>`:""}`:""}
+    ${hours(id)}${c[8]?`<div class="warn">${esc(c[8])}</div>`:""}
+    ${codBox(id)}<div class="ln">${esc(c[2])}</div>
+    <div class="ln">${c[5]?esc(c[5]):"sem telefone"} · Cód ${id}${c[6]?" · <b>"+brl(c[6])+"</b>":""} · última compra há ${c[7]} d</div>
+    <div class="acts"><a class="b go" href="${gm(c[3],c[4])}" target="_blank" rel="noopener">Ir</a><a class="b wz" href="${wz(c[3],c[4])}" target="_blank" rel="noopener">Waze</a>${c[5]?`<a class="b bwa" href="${wa(c[5])}" target="_blank" rel="noopener">WhatsApp</a>`:`<span></span>`}</div>
+    ${statusBtns(id)}
+  </div>`:""}</div>`;
 }
-function stat(id){const s=done[id];if(!s)return"";return`<span class="chip ${s.s}">${ST[s.s]}</span>${s.o?`<div class="obs">“${esc(s.o)}”</div>`:""}`}
-function resPanel(id){
-  if(openRes!==id)return"";
-  const o=done[id]?.o||"";
-  return`<div class="res"><input id="obs-${id}" placeholder="Observação (opcional)" value="${esc(o)}" aria-label="Observação">
-  <div class="row"><button class="bpos" data-st="pos" data-id="${id}">Positivou</button><button class="bvol" data-st="vol" data-id="${id}">Voltar depois</button><button class="bnao" data-st="nao" data-id="${id}">Não comprou</button></div>
-  ${done[id]?`<button class="undo" data-undo="${id}">Desfazer (voltar pra pendente)</button>`:""}</div>`;
+function itemX(x,num){
+  const id=x[0],s=done[id],open=exp===id;
+  return`<div class="it${s?" st-"+s.s:""}" id="it-${id}">
+  <button class="hd" data-exp="${id}" aria-expanded="${open}"><span class="num">${s?"✓":num}</span>
+  <span class="nm"><b>${STAR.has(id)?'<span class="star">★</span> ':""}${esc(x[1])}</b><small>Cód ${id} · sem endereço</small></span><span class="rt">${x[3]?brl(x[3]):""}</span></button>
+  ${open?`<div class="det">${x[5]?`<div class="warn">${esc(x[5])}</div>`:""}<div class="ln">Cód ${id} · última compra há ${x[4]} d</div>
+  <div class="acts"><a class="b go" href="${gq(x[1])}" target="_blank" rel="noopener">Buscar</a><a class="b bwa" href="${wa(x[2])}" target="_blank" rel="noopener">WhatsApp</a><span></span></div>${statusBtns(id)}</div>`:""}</div>`;
 }
-const card=(c,i,isNext,d)=>`
-<div class="c${isNext?" next":""}${done[c[0]]?" st-"+done[c[0]].s:""}" id="c-${c[0]}">
-  <div class="top"><span class="n">${done[c[0]]?"✓":i}</span><div><h2>${STAR.has(c[0])?'<span class="star" title="Cliente grande">★</span> ':""}${esc(c[1])}</h2>
-  <div class="meta">${d!=null?`<b>${kmt(d)}</b> · `:""}Cód ${c[0]}${c[6]?" · "+brl(c[6]):""} · última compra há ${c[7]} d</div>
-  <div class="adr">${esc(c[2])}${c[5]?" · "+esc(c[5]):" · sem telefone"}</div>${hours(c[0])}${c[8]?`<div class="warn">${esc(c[8])}</div>`:""}${stat(c[0])}</div></div>
-  <div class="acts">
-    <a class="b go" href="${gm(c[3],c[4])}" target="_blank" rel="noopener">Maps</a>
-    <a class="b wz" href="${wz(c[3],c[4])}" target="_blank" rel="noopener">Waze</a>
-    ${c[5]?`<a class="b wa" href="${wa(c[5])}" target="_blank" rel="noopener">Zap</a>`:"<span></span>"}
-    <button class="b ck" data-res="${c[0]}">${done[c[0]]?"Mudar":"Resultado"}</button>
-  </div>${resPanel(c[0])}</div>`;
+
+// ===== telas =====
+function vAgora(){
+  const atC=atual?byId(atual):(dwell?byId(dwell.id):null);
+  if(atC){
+    const cnt=dwell&&dwell.id===atC[0]&&!done[atC[0]];
+    const nxt=all.filter(x=>!done[x.c[0]]&&x.c[0]!==atC[0]).map(x=>({c:x.c,d:km(atC[3],atC[4],x.c[3],x.c[4])})).sort((a,b)=>a.d-b.d)[0];
+    const f=cnt?Math.max(0,120-Math.floor((Date.now()-dwell.t)/1000)):0;
+    return`<div class="at">${cnt?`Você chegou · marca sozinho em ${Math.floor(f/60)}:${String(f%60).padStart(2,"0")}`:done[atC[0]]?"✓ Visita registrada — escolha o resultado":"Você está neste cliente"}</div>
+    <div class="now"><div class="lbl">Cliente aqui</div><h2>${STAR.has(atC[0])?'<span class="star">★</span> ':""}${esc(atC[1])}</h2>${codBox(atC[0])}
+    ${hours(atC[0])}${atC[8]?`<div class="warn">${esc(atC[8])}</div>`:""}
+    <div class="ln" style="color:var(--mut);margin-top:6px">${atC[6]?"<b style='color:var(--ink)'>"+brl(atC[6])+"</b> · ":""}última compra há ${atC[7]} d${atC[5]?" · "+esc(atC[5]):""}</div>
+    ${statusBtns(atC[0])}
+    ${done[atC[0]]?`<button class="undo" data-fechar="1">Fechar este cliente</button>`:""}${nxt?`<div class="after"><h3>Depois daqui</h3><a class="b ir" href="${gm(nxt.c[3],nxt.c[4])}" target="_blank" rel="noopener">Ir: ${esc(nxt.c[1])} · ${kmt(nxt.d)}</a></div>`:""}</div>
+    ${prospBox(atC[3],atC[4],"Prospectar aqui em volta")}`;
+  }
+  const P=plan(),st=P.steps;
+  if(!st.length){const N=near();
+    if(!N.length)return`<div class="now done-msg"><h2>Tudo visitado 🎉</h2><p>Mande o resumo pro supervisor no botão Resumo.</p></div>`;
+    const n=N[0];return vNext(n.c,null,n.d,"Mais perto (fora do horário do roteiro)",[]);}
+  return vNext(st[0].c,st[0],st[0].d,"Próxima visita",st.slice(1,4));
+}
+function vNext(c,s,d,lbl,after){
+  const p=pos();
+  return`<div class="now"><div class="lbl">${lbl}</div><h2>${STAR.has(c[0])?'<span class="star">★</span> ':""}${esc(c[1])}</h2>${codBox(c[0])}
+  ${hours(c[0])}${c[8]?`<div class="warn">${esc(c[8])}</div>`:""}
+  <div class="big3"><div><b>${s?hhmm(s.st):"—"}</b><span>${s&&s.st>s.arr+1?"espera abrir":"chegada"}</span></div><div><b>${kmt(d)}</b><span>distância</span></div><div><b>${c[6]?brl(c[6]).replace("R$ ",""):"—"}</b><span>comprava R$</span></div></div>
+  <a class="b ir" href="${gm(c[3],c[4])}" target="_blank" rel="noopener">IR AGORA</a>
+  <div class="row2"><a class="b wz big" href="${wz(c[3],c[4])}" target="_blank" rel="noopener">Waze</a>${c[5]?`<a class="b bwa big" href="${wa(c[5])}" target="_blank" rel="noopener">WhatsApp</a>`:`<span></span>`}</div>
+  <div class="ln" style="color:var(--mut);margin-top:12px;font-size:15px">${esc(c[2])}</div>
+  ${after.length?`<div class="after"><h3>Depois</h3>${after.map(x=>`<div class="mini"><b>${hhmm(x.st)}</b><span>${STAR.has(x.c[0])?"★ ":""}${esc(x.c[1])}</span></div>`).join("")}</div>`:""}
+  </div>
+  ${lastAt&&Date.now()-lastAt.t<20*60000?prospBox(lastAt.lat,lastAt.lng,"Antes de sair: prospectar perto de "+esc(lastAt.n)):""}`;
+}
+function vRota(){
+  const P=plan(),st=P.steps;
+  const opts=[["gps","Minha localização (GPS)"],["centro","Centro de Indaiatuba"],...all.map(a=>[a.c[0],a.c[1]])].map(([v,t])=>`<option value="${v}"${v===here?" selected":""}>${esc(t)}</option>`).join("");
+  return`<h2 class="sec">Roteiro do dia</h2>
+  <p class="sub"><b>${st.length} visitas · ${kmt(P.dist)} · termina ${hhmm(P.end)}</b><br>Menor caminho, respeitando o horário de cada cliente e puxando antes os grandes ★ e os que fecham cedo.</p>
+  <label class="here">Saindo de<select id="here">${opts}</select></label>
+  <div class="cfg"><label>Começo<input type="time" id="cfgIni" value="${cfg.ini}"></label><label>Min/visita<input type="number" id="cfgVis" min="5" max="90" step="5" value="${cfg.vis}"></label><label>Encerrar<input type="time" id="cfgFim" value="${cfg.fim}"></label></div>
+  ${st.length?`<a class="b go wide big" href="${mapsMulti(st)}" target="_blank" rel="noopener">Abrir as próximas ${Math.min(4,st.length)} paradas no Maps</a>`:""}
+  ${st.map((x,i)=>item(x.c,i+1,`${hhmm(x.st)}<small>${kmt(x.d)}</small>`)).join("")}
+  ${P.fora.length?`<h2 class="sec">Não cabem hoje (${P.fora.length})</h2><p class="sub">Fechados no horário que sobra ou passam do encerramento.</p>${P.fora.map(c=>item(c,"·","",null)).join("")}`:""}
+  ${visitados()}`;
+}
+function vPerto(){
+  const N=near(),p=pos();
+  return`<h2 class="sec">Mais perto de você</h2><p class="sub">De ${esc(p[0])}, sem seguir roteiro.</p>
+  ${N.map((n,i)=>item(n.c,i+1,kmt(n.d))).join("")||`<p class="sub">Nenhum pendente com endereço.</p>`}${visitados()}`;
+}
+function vTodos(){
+  return`<h2 class="sec">Todos os clientes</h2><p class="sub">Por região. Os sem endereço estão no final.</p>`+
+  R.map(r=>`<h2 class="sec" style="font-size:19px">${r.t} · ${r.c.filter(c=>!done[c[0]]).length} pendentes</h2>`+r.c.map((c,i)=>item(c,i+1,c[6]?brl(c[6]):"")).join("")).join("")+
+  `<h2 class="sec" style="font-size:19px">Sem endereço · ${X.filter(x=>!done[x[0]]).length}</h2><p class="sub">Peça a localização pelo WhatsApp.</p>`+X.map((x,i)=>itemX(x,i+1)).join("");
+}
+function vProsp(){
+  const p=pos();
+  return`<h2 class="sec">Prospectar</h2><p class="sub">Procure novos clientes ao redor de onde você está agora (${esc(p[0])}).</p>
+  ${prospBox(p[1],p[2],"Buscar no Google Maps por perto")}
+  <h2 class="sec" style="font-size:20px">Registrar um prospect</h2>
+  <input class="inp" id="pNome" placeholder="Nome do comércio" aria-label="Nome do comércio">
+  <select class="inp" id="pTipo" aria-label="Tipo">${CATS.map(c=>`<option>${c}</option>`).join("")}<option>outro</option></select>
+  <input class="inp" id="pObs" placeholder="Contato / observação" aria-label="Observação do prospect">
+  <div class="row3"><button class="bpos big" data-ps="int">Interessado</button><button class="bvol big" data-ps="cad">Quer cadastro</button><button class="bnao big" data-ps="sem">Sem interesse</button></div>
+  <p class="sub" style="margin-top:8px">A localização do GPS é salva junto, pra você voltar depois.</p>
+  ${prosp.length?`<h2 class="sec" style="font-size:20px">Prospects registrados (${prosp.length})</h2>`+prosp.slice().reverse().map((x,i)=>`<div class="it"><div class="hd" style="display:flex;gap:12px;padding:12px 14px;align-items:center"><span class="num">${prosp.length-i}</span><span class="nm" style="flex:1;display:grid"><b>${esc(x.n)}</b><small>${esc(x.k)} · ${PST[x.s]}${x.o?" · "+esc(x.o):""}</small></span>${x.lat?`<a class="b go" href="${gm(x.lat,x.lng)}" target="_blank" rel="noopener">Ir</a>`:""}</div></div>`).join(""):""}`;
+}
+const visitados=()=>{const v=all.filter(a=>done[a.c[0]]).sort((a,b)=>done[b.c[0]].t-done[a.c[0]].t);return v.length?`<h2 class="sec" style="font-size:20px">Já visitados (${v.length})</h2>`+v.map(a=>item(a.c,"",hhmm(new Date(done[a.c[0]].t).getHours()*60+new Date(done[a.c[0]].t).getMinutes()))).join(""):""};
 
 function render(){
-  const tabs=document.getElementById("tabs");
-  tabs.innerHTML=`<button data-k="rota" aria-pressed="${cur==="rota"}">Roteiro do dia</button><button data-k="perto" aria-pressed="${cur==="perto"}">Mais perto</button>`+R.map(r=>`<button data-k="${r.k}" aria-pressed="${r.k===cur}">${r.t} · ${r.c.filter(c=>!done[c[0]]).length}</button>`).join("")+`<button data-k="sem" aria-pressed="${cur==="sem"}">Sem endereço · ${X.filter(x=>!done[x[0]]).length}</button>`;
-  const list=document.getElementById("list");
-  let nx=null;const N=near();
-  let PL=null;
-  if(cur==="rota"){
-    PL=plan();const st=PL.steps;
-    const opts=[["gps","Minha localização (GPS)"],["centro","Centro de Indaiatuba"],...all.map(a=>[a.c[0],a.c[1]])].map(([v,t])=>`<option value="${v}"${v===here?" selected":""}>${esc(t)}</option>`).join("");
-    list.innerHTML=`<h2 class="sec">Roteiro do dia</h2>
-    <p class="sub gpsline">${esc(gpsMsg)}</p>
-    <div class="sum"><div><b>${st.length}</b><span>visitas</span></div><div><b>${kmt(PL.dist).slice(1)}</b><span>de carro</span></div><div><b>${hhmm(PL.end)}</b><span>termina</span></div></div>
-    <p class="sub">Ordem montada pelo app: menor caminho, respeitando o horário de cada cliente e puxando antes os grandes (★) e os que fecham cedo.</p>
-    <label class="here">Saindo de: <select id="here">${opts}</select></label>
-    <div class="cfg"><label>Começo<input type="time" id="cfgIni" value="${cfg.ini}"></label><label>Min. por visita<input type="number" id="cfgVis" min="5" max="90" step="5" value="${cfg.vis}"></label><label>Encerrar às<input type="time" id="cfgFim" value="${cfg.fim}"></label></div>
-    ${st.length?`<a class="b go big" href="${mapsMulti(st)}" target="_blank" rel="noopener">Abrir as próximas ${Math.min(4,st.length)} paradas no Maps</a>`:""}`+
-    st.map((x,i)=>`<div class="tl"><span>${hhmm(x.st)}</span><small>${x.st>x.arr+1?"chega "+hhmm(x.arr)+" · espera abrir":kmt(x.d)}</small></div>`+card(x.c,i+1,i===0,null)).join("")+
-    (PL.fora.length?`<h2 class="sec">Não cabem hoje (${PL.fora.length})</h2><p class="sub">Fechados no horário que sobra ou passam do horário de encerrar. Ficam para o próximo dia.</p>`+PL.fora.map(c=>card(c,"·",false,null)).join(""):"")+
-    (all.some(a=>done[a.c[0]])?`<h2 class="sec">Já visitados</h2>`+all.filter(a=>done[a.c[0]]).sort((a,b)=>done[b.c[0]].t-done[a.c[0]].t).map(a=>card(a.c,"",false,null)).join(""):"");
-  }else if(cur==="perto"){
-    const opts=[["gps","Minha localização (GPS)"],["centro","Centro de Indaiatuba"],...all.map(a=>[a.c[0],a.c[1]])].map(([v,t])=>`<option value="${v}"${v===here?" selected":""}>${esc(t)}</option>`).join("");
-    list.innerHTML=`<h2 class="sec">Mais perto de você agora</h2><p class="sub gpsline">${esc(gpsMsg)}</p>
-    <label class="here">Estou em: <select id="here">${opts}</select></label>`+
-    (N.length?N.map((n,i)=>card(n.c,i+1,i===0,n.d)).join(""):`<p class="sub">Todos com endereço já foram visitados. Veja a aba "Sem endereço".</p>`)+
-    (all.some(a=>done[a.c[0]])?`<h2 class="sec">Já visitados hoje</h2>`+all.filter(a=>done[a.c[0]]).sort((a,b)=>done[b.c[0]].t-done[a.c[0]].t).map(a=>card(a.c,"",false,null)).join(""):"");
-  }else if(cur==="sem"){
-    list.innerHTML=`<h2 class="sec">Sem endereço no mapa</h2><p class="sub">Chame no WhatsApp e peça a localização, ou tente a busca no Maps.</p>`+X.map((x,i)=>`
-    <div class="c${done[x[0]]?" st-"+done[x[0]].s:""}">
-      <div class="top"><span class="n">${done[x[0]]?"✓":i+1}</span><div><h2>${STAR.has(x[0])?'<span class="star">★</span> ':""}${esc(x[1])}</h2>
-      <div class="meta">Cód ${x[0]}${x[3]?" · "+brl(x[3]):""} · última compra há ${x[4]} d</div>
-      <div class="adr">${esc(x[2])}</div>${x[5]?`<div class="warn">${esc(x[5])}</div>`:""}${stat(x[0])}</div></div>
-      <div class="acts">
-        <a class="b go" href="${gq(x[1])}" target="_blank" rel="noopener">Buscar</a>
-        <a class="b wa" href="${wa(x[2])}" target="_blank" rel="noopener">Zap</a>
-        <span></span>
-        <button class="b ck" data-res="${x[0]}">${done[x[0]]?"Mudar":"Resultado"}</button>
-      </div>${resPanel(x[0])}</div>`).join("");
-  }else{
-    const r=R.find(r=>r.k===cur);nx=r.c.find(c=>!done[c[0]]);
-    list.innerHTML=`<h2 class="sec">Rota ${r.t}</h2><p class="sub">${r.c.length} clientes, na ordem do caminho.</p>`+r.c.map((c,i)=>card(c,i+1,nx===c,null)).join("");
-  }
-  list.insertAdjacentHTML("beforeend",`<p class="note">★ = cliente grande. Horários do Google Maps — confira em feriados. Endereços localizados pelo nome; confira na chegada.</p>`);
-  // botão de baixo
-  const n=document.getElementById("next"),P=pos();
-  const atC=dwell?all.find(x=>x.c[0]===dwell.id):null;
-  const NN=atC?all.filter(x=>!done[x.c[0]]&&x.c[0]!==atC.c[0]).map(x=>({c:x.c,d:km(atC.c[3],atC.c[4],x.c[3],x.c[4])})).sort((x,y)=>x.d-y.d):N;
-  if(cur==="rota"&&!atC&&PL&&PL.steps.length){const x=PL.steps[0];n.href=gm(x.c[3],x.c[4]);n.innerHTML=`<span>➜ Próxima do roteiro: ${esc(x.c[1])}<small>${hhmm(x.st)} · ${kmt(x.d)}</small></span>`;n.style.display=""}
-  else if(NN.length&&cur!=="sem"){const c=NN[0].c;n.href=gm(c[3],c[4]);n.innerHTML=atC?`<span>➜ Depois daqui: ${esc(c[1])} · ${kmt(NN[0].d)}<small>você está em ${esc(atC.c[1])}</small></span>`:`<span>➜ Mais perto: ${esc(c[1])} · ${kmt(NN[0].d)}<small>de ${esc(P[0])}</small></span>`;n.style.display=""}
-  else if(cur==="sem"){n.style.display="none"}
-  else{n.removeAttribute("href");n.textContent="Tudo visitado 🎉";n.style.display=""}
-  // números
+  for(const b of $("nav").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.k===cur);
+  const V={agora:vAgora,rota:vRota,perto:vPerto,prosp:vProsp,todos:vTodos}[cur]||vAgora;
+  $("list").innerHTML=V()+`<p class="note">★ cliente grande · horários do Google Maps (confira em feriados) · endereços localizados pelo nome.</p>`;
   const ids=[...all.map(a=>a.c[0]),...X.map(x=>x[0])],tot=ids.length,cnt={pos:0,vol:0,nao:0,vis:0};
   ids.forEach(i=>{if(done[i])cnt[done[i].s]++});
-  const pend=tot-cnt.pos-cnt.vol-cnt.nao-cnt.vis;
-  document.getElementById("prog").innerHTML=[["pos","#7fd3a1"],["vol","#e0a100"],["nao","#ff5c8a"],["vis","#8f7aa8"]].map(([k,c])=>`<i style="width:${cnt[k]/tot*100}%;background:${c}"></i>`).join("");
-  document.getElementById("stats").innerHTML=`<span><b>${cnt.pos}</b> positivados</span><span><b>${cnt.vol}</b> voltar</span><span><b>${cnt.nao}</b> não compraram</span><span><b>${pend}</b> pendentes</span>`;
+  $("prog").innerHTML=[["pos","#3ddc84"],["vol","#ffb020"],["nao","#ff4d5e"],["vis","#999"]].map(([k,c])=>`<i style="width:${cnt[k]/tot*100}%;background:${c}"></i>`).join("");
+  $("stats").innerHTML=`<span><b>${cnt.pos}</b> positivou</span><span><b>${cnt.vol}</b> voltar</span><span><b>${cnt.nao}</b> não</span><span><b>${tot-cnt.pos-cnt.vol-cnt.nao-cnt.vis}</b> pendentes</span><span><b>${prosp.length}</b> prospects</span>`;
+  $("gpsline").textContent=gpsMsg;
 }
+const busy=()=>{const a=document.activeElement;return a&&(a.tagName==="INPUT"||a.tagName==="SELECT"||a.tagName==="TEXTAREA")};
+function toast(t,ok){const b=$("toast");b.textContent=t;b.className="toast"+(ok?" ok":"");b.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{b.hidden=true},6000)}
 function setStatus(id,s){
-  const o=(document.getElementById("obs-"+id)?.value||"").trim();
+  const o=($("obs-"+id)?.value||"").trim(),c=byId(id);
   done[id]={s,t:Date.now(),o};
-  if(here!=="gps"&&all.some(a=>a.c[0]===id))here=id;
-  openRes=null;save();render();
+  if(c){lastAt={id,n:c[1],lat:c[3],lng:c[4],t:Date.now()};if(here!=="gps")here=id}
+  if(dwell&&dwell.id===id)dwell=null;
+  if(atual===id)atual=null;
+  exp=null;planCache=null;save();render();scrollTo(0,0);toast(ST[s]+": "+nameOf(id),true);
 }
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;openRes=null;save();render();scrollTo(0,0)});
-document.getElementById("list").addEventListener("click",e=>{
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;exp=null;save();render();scrollTo(0,0)});
+$("list").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.res){openRes=openRes===b.dataset.res?null:b.dataset.res;render();document.getElementById("c-"+openRes)?.scrollIntoView({block:"center"});return}
+  if(b.dataset.copy){const v=b.dataset.copy;(async()=>{try{await navigator.clipboard.writeText(v);b.textContent="Copiado ✓"}catch(err){b.textContent=v}})();return}
+  if(b.dataset.fechar){atual=null;save();render();return}
+  if(b.dataset.exp){exp=exp===b.dataset.exp?null:b.dataset.exp;render();$("it-"+b.dataset.exp)?.scrollIntoView({block:"nearest"});return}
   if(b.dataset.st){setStatus(b.dataset.id,b.dataset.st);return}
-  if(b.dataset.undo){delete done[b.dataset.undo];openRes=null;save();render()}
+  if(b.dataset.undo){delete done[b.dataset.undo];exp=null;planCache=null;save();render();return}
+  if(b.dataset.ps){const n=$("pNome").value.trim();if(!n){$("pNome").focus();toast("Escreva o nome do comércio");return}
+    prosp.push({n,k:$("pTipo").value,o:$("pObs").value.trim(),s:b.dataset.ps,t:Date.now(),lat:gps?.lat,lng:gps?.lng});save();render();toast("Prospect salvo: "+n,true)}
 });
-document.getElementById("list").addEventListener("change",e=>{const id=e.target.id;
-  if(id==="here"){here=e.target.value;save();render();return}
-  if(id==="cfgIni"){cfg.ini=e.target.value;saveCfg();render()}
-  if(id==="cfgFim"){cfg.fim=e.target.value||"18:00";saveCfg();render()}
-  if(id==="cfgVis"){cfg.vis=Math.max(5,Math.min(90,+e.target.value||15));saveCfg();render()}
+$("list").addEventListener("change",e=>{const id=e.target.id;
+  if(id==="here"){here=e.target.value;planCache=null;save();render()}
+  if(id==="cfgIni"){cfg.ini=e.target.value;planCache=null;save();render()}
+  if(id==="cfgFim"){cfg.fim=e.target.value||"18:00";planCache=null;save();render()}
+  if(id==="cfgVis"){cfg.vis=Math.max(5,Math.min(90,+e.target.value||15));planCache=null;save();render()}
 });
-
-// resumo do dia
+// resumo
 function resumo(){
-  const d=new Date(),L=[`Resumo de visitas ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`];
-  const ids=[...all.map(a=>a.c[0]),...X.map(x=>x[0])];
-  for(const k of["pos","vol","nao","vis"]){
-    const g=ids.filter(i=>done[i]?.s===k);if(!g.length)continue;
-    L.push("",`${ST[k]} (${g.length}):`,...g.map(i=>`- ${nameOf(i)} (${i})${done[i].o?" — "+done[i].o:""}`));
-  }
-  const pend=ids.filter(i=>!done[i]).length;
-  L.push("",`Pendentes: ${pend} de ${ids.length}`);
+  const d=new Date(),L=[`Resumo de visitas ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`],ids=[...all.map(a=>a.c[0]),...X.map(x=>x[0])];
+  for(const k of["pos","vol","nao","vis"]){const g=ids.filter(i=>done[i]?.s===k);if(g.length)L.push("",`${ST[k]} (${g.length}):`,...g.map(i=>`- ${nameOf(i)} (${i})${done[i].o?" — "+done[i].o:""}`))}
+  const pd=new Date().toDateString(),pp=prosp.filter(x=>new Date(x.t).toDateString()===pd);
+  if(pp.length)L.push("",`Prospecção (${pp.length}):`,...pp.map(x=>`- ${x.n} (${x.k}) — ${PST[x.s]}${x.o?" — "+x.o:""}`));
+  L.push("",`Pendentes: ${ids.filter(i=>!done[i]).length} de ${ids.length}`);
   return L.join("\n");
 }
-const dlg=document.getElementById("dlg");
-document.getElementById("resumoBtn").addEventListener("click",()=>{const t=resumo();document.getElementById("rtxt").value=t;document.getElementById("rwa").href="https://wa.me/?text="+encodeURIComponent(t);try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}});
-document.getElementById("rclose").addEventListener("click",()=>{try{dlg.close()}catch(e){dlg.removeAttribute("open")}});
-document.getElementById("rcopy").addEventListener("click",async e=>{const t=document.getElementById("rtxt");try{await navigator.clipboard.writeText(t.value);e.target.textContent="Copiado ✓"}catch(err){t.select();e.target.textContent="Selecionado"}});
-
+const dlg=$("dlg");
+$("resumoBtn").addEventListener("click",()=>{const t=resumo();$("rtxt").value=t;$("rwa").href="https://wa.me/?text="+encodeURIComponent(t);try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}});
+$("rclose").addEventListener("click",()=>{try{dlg.close()}catch(e){dlg.removeAttribute("open")}});
+$("rcopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("rtxt").value);e.target.textContent="Copiado ✓"}catch(err){$("rtxt").select();e.target.textContent="Selecionado"}});
 // tela acesa
 let wl=null;
 const keepOn=async()=>{try{if(keep&&"wakeLock" in navigator&&document.visibilityState==="visible")wl=await navigator.wakeLock.request("screen")}catch(e){}};
-const tb=document.getElementById("telaBtn");
-const paintTela=()=>{tb.setAttribute("aria-pressed",keep);tb.textContent=keep?"Tela acesa: ligada":"Tela acesa: desligada"};
+const tb=$("telaBtn"),paintTela=()=>{tb.setAttribute("aria-pressed",keep);tb.textContent=keep?"Tela acesa":"Tela normal"};
 tb.addEventListener("click",async()=>{keep=!keep;save();paintTela();if(keep)keepOn();else{try{await wl?.release()}catch(e){}wl=null}});
 paintTela();
-
 render();
-
-// chegada no cliente (2 min = visitado)
+// chegada
 const RAIO=()=>Math.min(150,Math.max(70,acc));
 function checkDwell(){
   if(!gps)return;
+  if(atual){const a=byId(atual);if(a&&done[atual]&&done[atual].s!=="vis"&&km(gps.lat,gps.lng,a[3],a[4])/1.3*1000>RAIO()*1.5){atual=null;save();if(!busy())render()}}
   const c=all.filter(a=>!done[a.c[0]]).map(a=>({c:a.c,d:km(gps.lat,gps.lng,a.c[3],a.c[4])/1.3*1000})).sort((x,y)=>x.d-y.d)[0];
-  const box=document.getElementById("chk");
-  if(!c||c.d>RAIO()){if(dwell){dwell=null;render()}if(!box.classList.contains("ok"))box.hidden=true;return}
-  if(!dwell||dwell.id!==c.c[0]){dwell={id:c.c[0],t:Date.now()};try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}render()}
-  const s=Math.floor((Date.now()-dwell.t)/1000),f=Math.max(0,120-s);
-  if(f===0){const id=c.c[0];done[id]={s:"vis",t:Date.now(),o:""};dwell=null;openRes=id;save();box.hidden=false;box.className="chk ok";box.textContent="✓ "+c.c[1]+" visitado — toque em Positivou, Voltar ou Não comprou";try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}setTimeout(()=>{box.hidden=true;box.className="chk"},8000);render();return}
-  box.hidden=false;box.className="chk";box.textContent=`No cliente: ${c.c[1]} · marca sozinho em ${Math.floor(f/60)}:${String(f%60).padStart(2,"0")}`;
+  if(!c||c.d>RAIO()){if(dwell){dwell=null;if(!busy())render()}return}
+  if(!dwell||dwell.id!==c.c[0]){dwell={id:c.c[0],t:Date.now()};if(!atual||done[atual]?.s!=="vis"){atual=c.c[0];save()}try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}if(cur==="agora"&&!busy())render();toast("Você chegou: "+c.c[1])}
+  const f=Math.max(0,120-Math.floor((Date.now()-dwell.t)/1000));
+  if(f===0){const id=c.c[0];done[id]={s:"vis",t:Date.now(),o:""};lastAt={id,n:c.c[1],lat:c.c[3],lng:c.c[4],t:Date.now()};dwell=null;atual=id;planCache=null;save();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast("✓ "+c.c[1]+" (cód "+id+") visitado — escolha o resultado",true);if(!busy())render();return}
+  if(cur==="agora"&&!busy()){const a=document.querySelector(".at");if(a)a.textContent=`Você chegou · marca sozinho em ${Math.floor(f/60)}:${String(f%60).padStart(2,"0")}`}
 }
 setInterval(checkDwell,1000);
-setInterval(()=>{if(document.activeElement?.tagName!=="INPUT"&&document.activeElement?.id!=="here"&&!openRes)render()},60000);
+setInterval(()=>{if(!busy()&&!exp)render()},60000);
 keepOn();
-const onPos=p=>{const first=!gps;gps={lat:p.coords.latitude,lng:p.coords.longitude};acc=p.coords.accuracy;gpsMsg=`GPS ativo · precisão de ${Math.round(acc)} m · fique 2 min no cliente e ele marca sozinho`;const t=Date.now();if(first||t-lastR>15000){lastR=t;if(document.activeElement?.id!=="here"&&document.activeElement?.tagName!=="INPUT")render()}else{const g=document.querySelector(".gpsline");if(g)g.textContent=gpsMsg}};
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;keepOn();try{navigator.geolocation.getCurrentPosition(p=>{onPos(p);checkDwell();render()},()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:15000})}catch(e){}});
-if(navigator.geolocation){navigator.geolocation.watchPosition(onPos,err=>{gpsMsg=err.code===1?"GPS bloqueado: libere a localização para este site no cadeado ao lado do endereço.":"Não consegui o GPS agora. Escolha abaixo onde você está.";if(here==="gps")here="centro";render()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}else{gpsMsg="Este navegador não tem GPS.";here="centro";render()}
+const onPos=p=>{const first=!gps;gps={lat:p.coords.latitude,lng:p.coords.longitude};acc=p.coords.accuracy;gpsMsg=`GPS ativo · precisão ${Math.round(acc)} m`;const t=Date.now();if(first||t-lastR>20000){lastR=t;planCache=null;if(!busy()&&!exp)render()}else $("gpsline").textContent=gpsMsg};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;keepOn();try{navigator.geolocation.getCurrentPosition(p=>{onPos(p);checkDwell();if(!busy())render()},()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:15000})}catch(e){}});
+if(navigator.geolocation){navigator.geolocation.watchPosition(onPos,err=>{gpsMsg=err.code===1?"GPS bloqueado: libere a localização no cadeado ao lado do endereço.":"Sem GPS agora — usando o ponto escolhido no Roteiro.";if(here==="gps")here="centro";planCache=null;render()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}else{gpsMsg="Este navegador não tem GPS.";here="centro";render()}
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
 }
 
-const ENC={"s":"QJfw2dxCjhUe2F784TUO4Q==","i":"roe1lp/UiVURr38L","d":"YRq5rSOkW7FymQ8fs/jfYttpqdY6qNtBU8r7QzODg5/KmtkXxfyLBdO7H0ppYpQVmmlk+tB5NX3UzBJ9rIn4vaoNw9cRD8BBLAlHfogc2cwDzszKGlY1UiUKNlK9UeVvtl7DWq55/1gEMd5YmR0mypt/kzjdVob/X13DYpwzSVTLmOrgDT/2MzV8RX64A6lg5edKyhS1pnSxjtzJXPbOMC5rFqn9aCRBxg7Madoxoc9ha0rTEK72bVfJ7508+DqVlj0uOWELC8/qPZtX0/Ew6ZV5Gj/y1Py70w0FVoUK3vjwFSvBoUU9c7pwFGbOVSQjVt3kkB6CUwhDccXkVZXzwn7KfESAitjGa/rPGu6+rnWBMcFyC0kjjZRltjdjSi94iQBJGVRWakj9iqzQ7ZeS8iw/dpo3PkS5fvlHqRbU/ccGpwamO5BPn6LJPOtTkcD9lgqRQQG8jO16ESOu/HxMmfh+zR+TO/jZY7IxF4nidkKleqn6c6JHXhU2fNzO2AlSXPppRA3CyEyuuTIaDC5AtKJ8b+MkQ2EEyJ+70QS4pbe9Jnkjx1y7BWJChht+pa4OtvJJ7LQLnPyjJdeYaGg/Kohi6GLo8DDbeb5JzZ3nyz360gb4Shvb6gmy5WFmG8tunIkwpTt6NSpE6s97cmg1EVB2OiN5WXKEEGIaYofh0ZN7eQTqCsKTUp3nGk01GSjjdyq4nunAy/fxbn1s72W2x6TscF4ye1y0DLj2h+6sujIl3VJTlwSgZ2/ooG0Jt5l040FpitQ/okoikXcBH6QrNG78bxf9J5y/AahRniOyAbenZ5BQWg5yBYCziGPKYnRa6WkAZ6wCfyqmVKaympcXJctrokOsqE+z4AgzBuuoXfgmxHlQkLNhQihmifmhwuN9zD5DMy5WrOM1VJ6aOf1HcDJ7OO2wHuAxTtMPTY2hXWcOJGJ2iH1X4gJTCCKp5nVbdFSm9KACURb/h6pJ6yeSYIv1xcBExNxy5weIgKD7y77Kn7gKWiCBpGvEOBNtbHdr3I9ek53fuGHxi3ktpQ8U05VO1J8VggegiBwYQqVD5hoOs1KRK0HwOaQ0NdBM2von09EkpXN9GbYoYTI2a7kyfL9WSsaWJmQXNyV+hfB5rd1zWYAHohz5NzIAprgc0Px7yaiuVqw0MOKRxP0ZUAF8b6HyF5RsctT6RnJXjiRjpbPydhq/9p7/wETAEPKRb1dcqF5WJXKiH2RDv2PD7wFa7JHTozDy4i0hbsnlu4ln+BoZG04uzKEjY6kP+Nv4RmNdgaC4D5+RXEArGsrnYOcP1uHTwwkrmQd95cRnrQk/otivJwrT6hlbM9klME6wCIdgiTiZ+097/nKebm0N//F+Hni4gz9429wVbFclXUyNv2+1MVCd5MJ5zgS2DcbrXLT56rAonDqztyT/1ysjU/iOO3M/tjA8X+ZDj1qhf0qPN5TgWSKF9rEq6n35kSaC2BRWrxxSBeYHrLDqUqo1UJEofe8P6l+2a87901e0abcKRqUdC+/OeTimOZ5dQVtqOZSQ8qerEn3RugHsMpBCXpXMeecY7ndGtmvUWM67w+Dfz0NCctkbKxhSSz6ioSR0jdfK0V32+r7B+UFRFRKpDAMy9M9oDUI+VjQ1PSIaDAkxVu+GL+RK2vqZuWr8GZR9Ng20lV52+pTgFSDkJmTouJFngEKFZvCv2lqTbuHhmFMsuyfqo4cA9i3vaD6uDrRkJHOAARQ2vVnQHFLUQNHz9v+3nhmeHa/C9OVuDhUgzFjQ8sZXCoGsOfWIIIEOkqx17griVscilIcN7ztYBqoyfEcCJ96OoJVjCQv+fei1i2PHpdaivDTG1kn8ss/JUpPQVdkkh/DyLItHpABMCRIBthZ+Yrh133ty/ke0yWvpGBN/p8PmY4jgR/cJ7KJD2rna7rLi5QaIxFfLx9ZWMJ5+pvjG83N/c54ABJ2RqvgseM8tzUYUfqJiAnQpTwBP+omVP+JOeyVI7mNk8W60OFJEg/EU4JAiq3fIIoo4CoE5yy/kRcNF5pWU1UENGJUC8LgOXU5rU+IPc2qReaOQdg4csJcd9fPyZ7Vk4fZu6vZRj7vatnSXzi/++AORRQE8pEffFaTEWdkS5VjwhApG/BRvSbvY4OrM8quWKhaxcPRpaIFoj1mhOjswc4Nb6dKXADy0VUJ8EbKfVp0xnk1kd1WGNbFa9o9kSgT8IlZLItsvB5OK+s8Xg3rEJcQrQ4VXrrvCkebqHLVTgun//U4s/oZTBGkH8b07wRBCCTOwRWZ2EjPjtBX5ehgZXJIXKvFOKykT6SzYaaRo+INjF5hi9ztM/MOr5Ak7Iqmq/ezl2a25TRbTifPc4756A1VReEYTvB04kunjY3FTqcJ3sc3yT4PMp1Zbt9ihXteZ3lH2yNNujK1AtkLQEqCcrXOgJiBX8f+Wl7zFvPnWArEASxijPmw2aqQpzrJrKrpvVdMLaNOA/OlJxkSldVh1z7h6S71h6M0SjsVLOu80UxZ22nwxFfkfiv71ei7T2v9gWj5faOQ3rHOOZKXvU4n1emujhxScFSdlxrCfQpsCRNMXCzULc/Le9aFmCYlF7VSdCCR43/aPZ68k3XKcJotmnX05lw8i88fdl5kDt2r4uh3XHbGRxLnVV9IkhU9gilC+ulfkiaZEI8ZHEQaOd15SluFDaYFS3Tv39RPlsDzV1Ut+6fuIh7sZTgmzL2tMEjW1D59AjrXvXMCYzaJaHNqj3h/p3FWRUuHF36aXkvolST12SJIxlUI2pSytLyETRpJlo0JkPkRRotcTCD4j6dOUAPdXSmD1V7JZUUtd6t/M1P5hO051eJD5GpLw1Zj8maxm0JviYxjntYG+5/1/SVEY9Jac4uLS0hkOvIkA7qcXyL4QgG5Zm6fR4c5ZKQ9RsDn8KG1uCKDRehTbVYfINli8PmE5ywIPkI26MYqbhyl18IK089KIFI+oTuYQWZZnwa8NMpugQPTqMO6mULcfMgHdLGDfHcNQr/Hv3wUDRRWVUIqPd/BYoOrPCmDT81m5XdToYcqMOEuDUeqtWH5qCY3ZEnmDNNLsvuFiboBnHwyY2bnrhxM9T69xzgLNChBJoso5HfbPlXvawdUINWgZIh2mMVd90FyrPzDXMfkd3F3Jgjrlg+XzrCmCohjfY38sFy6JXjlWvXts8AWq9lMs3Vsr2H8VDpKqJAXEZ3JakwQ0MWkZJM+BZv4qDCokYm78EMO+65if8X3krB+KPq15bACTZQBpESVTXJtC6acp45IDNCE0gdOFFpviq85AacvzoSBxibDSxLvteAp8X0c1KoSt9K/6i7QymtX996Uc5Dnm6Cw3MVHAqSS+ImbUOgLx/SY/w5T4rUyiUJRI+UH5IryQGnGR9nyfetS0CHrTgkQx7RPUdOrJ+ZAQ69rCS0EsHhBZb5k3Q8lFGPBg+LCcjhILWbi6VzmRNX1ErK78HbGUzJKHgDRVgutZRED8ARBcFd1x44/UYtCJBPVnxxBFq5zdTx4rMGkI061puKQnSJNkxryV+CzIl3Qg7oNF1aQX8MPcMagPQq1pjJmRt6sZQbtq72zjgr0XQME8SavPokyEgYIOYJfxmv4Z8uFxIHmqNKvVc/oEvh/lUSSXc26DCT48Aj6vrakvM38WW8V/1Cnf+saysLuXc2ZR38hoj4PE6UKkQQMAdjT/P0CWZzHRWEGAUo2rqLc0C4qnlCgrmLAqw7LIp3JnP4GIe0z8p6Fa1Q7S6z8z+k66z69UE7xGmBtw7USRhxSLchXZqob6e08mpI49FB+YkyouVEGBSbkRbQPMXA7WQ2xlfHptVmJbTzY5PwjduOB3F7dDra/29YBnWWOwSuMQ6zgG6tgRL7xdC33MGIJnogS1EMyIvzxt550EPA0YpVHegzYZYPdTj6Y+Ff30+0UHZfDMB6K0LdnvnXes4epNG+OmEVGMweUk8KNAB6bLfeCdPNiZ9grhGdB2OyGT1ge6+yYgoVA21we1934Ozj0YZhTSD7E6dMDpQ61s21+rc4mthE8QymkCnmLebDpt6NAvkBdjRt37u8nxt5l/vQT77ya3phAAJYbFeCKzojl1HCSxd3MyDB6f+nXfcTbBNEDIgjOnAVXda+GbSZ7rznYnGUtDa4WVcAPSFjDv9/VNvC34nBfsrq7HlzjkPwv5LE+1O2A/2jw+Y2b+lmtMfJq+LbwbGB/ubteiTbdkHrD2+tLoN/HfXj02jC3WVG003AHlwsNEpLWZ5Kc8+KmCqic6pahBt/cR18oZnrbx5cX/5U1kzRi3tREQ00+wCWzYaOKtA1yiL7EgcrI8PLR5IFq32hvWKL14y2T79ABtXgIqVfr29nsZorSUtHkH8eSbBNHCDKqIjkvrvP1eHgbliwwnh/U3GOywNkTX8XgpMjePlt8KehxnACIVTtCgRo4TKAJlAgGoDkZsrXAR/ZLU9w1ta3lFOAkPUmM78xeMn9VkjnOAiMBe9ppR9k69qXO6ZHjXhCYfztBokJvhN0la4K6ZQlBZ0QLaid7RdIgHs+DvRx1mt7xdlOUezBCD3ysr0r9mvvseQ59RN9OHKlljvqWgtr5OfpKMIpkGskPRyiG4Y8MplFNIPGbZ7PMGbUbLM8zR4AoM0R8Q/2x2BmJAJPSKtBm31g3kZOTCCN9KZT+UKIlKTraN5BLVT9NL7FnPfV7FmtuxHgr31w2gy+mXewAlLpc+RFFpRSPhpA1NsQsCQo1SSTrc6WBSXiWcxbI6e5FivrSLEgMEe5YJJwExRWWceX480vRa18M96NIbLWoxCoUjW0zRT9DCYq3z9Vnz3NdV0zlRHQ+tsgTkZZr6y+H7j/FeOJYUJCE+vEppwqQHS7P4fMrxHYi8IAMwCrx9A73hzGOK7sSGx0Eo0zA3QHQqiBBn0kr4xjJqKt9SJ+XcNvFANZqyeiyXw9Oo6zjBt0urMY+vu0odfvm7pNL493ZgWp/iqPb0ypYCBr5zTRS4V0eertQtsXYCaZyhY7LjSqRrShLLARJlyW/TgR4n0gMrKiHrZyHItyZcPHZ0xHKBEBct65Pik64eVsOKsK19qFJG1OSLAYNNC6F9OVVLx/wukqnEg+UBcIqo9uuNtCIcTBqqz62D76M4EngkpVCiK+8/Lgl69GIH4OElhZCfamHnsny+or7/P4k9t8DzFnjsfS2nZmxK9j4zu55llDXm4IZQU4oYnbsV7Q7WaDGLpULGIMTkhLAeaIiTUD5tOENfd+Yz2JnrKZexImvxRbfUSkibhPAb7W2D1kdEBImLYVLQkW960SAC4/ACSl+I4eUT4yiPO6e5547RSZ5Rt1VdjGwC+IVd0E+r7VqPJtu6Ec+vc6pDeo65QR97942fmjvHgYalYptFMeCnWW/ev3/ZJXFNMV5jl0sK3Ltj+atbAsdnBWRcPUS4r74rkufxaW6rRWBKFTeW57wW7mS8hyji7R48aSWwWoWBSkYOsp54dubw3yUFn1w7SkeSEbGLEWOHAn/Bga/l8sh1GA0jY5YtisZn5m4Ck7/hoCACNcbkf2IYycMiISI/TEgWzkc/N6W8ylwhv4MXvPAfuVWTVCeiWTX24w4CZC/ajqj6Utly37FMj2Q2t2DDwFM6cGDMLbYLWzlmMF0hkARUZEVHg9H2OfFGdDIWtbSS3DTsE81M64HNmcfKZb3LMQs9IHTNhcSXYt47tjkq69ClyVDdG/xPtTsJwZyM6yfAQxIX7F2b7LMzJro/BQnDmpMudro3KWL7vYAsKViStOhdRiVieonJlsoQ9771btCxMEqWwf+3oKtn3+S09eLnqeOCYFW22KsnsVpF3NT5uL2OZIc0W1vbxccEfHrj0WuuS1B0IlUEUQWYIMn0miyG8EIu46KLDPLFg/UP+FmXQ1iWVq0s35WZiAIV4p1RV3bf65WchvYAyUGXRlpcBoiX6Lcp0WouHVJB0xa23BWbx2aNRpXSUD6yZ5J+uOnm/mQGzjaV2WWNbUbhE10LnJL3hKdTlTPHwE3aypQ+QvRUNG//WXlhyWsFnE/i9Yfa71XZ/N4ELygxWk03ETWTWGq+EX+5u9Eiwx7a3uqvD7WHZkULA6wCPfFgeAIz/+VaDX0hSM+WIpQhfwZkNLMqpdTI+Trh+AbN1A+jyLTE3i4Vv37CWqZB8TBV7xWapUkl4taD7qAr6mJyqmoScYrQoJBYBxCK9bf7hLD3iBL4mwK/Sh7rRtH3XFr8n6jjVClTph+BZX1mjjWgzpAvPw19TT3WWt42475HXAAMp98kpj0IYU9dMTSTIAatudwEp7YwJF47B4XKLrYwCvh6VIYwnhKk/Az74e2lAN5oksxDKAk53mwX/6NkMU/jd9OU76QKuH9QQQ=="};
+const ENC={"s":"JWSFft89ie5VEGoBHqZTOQ==","i":"tTKG/RRUsnpDJe/a","d":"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"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function abrir(pin){
   const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
