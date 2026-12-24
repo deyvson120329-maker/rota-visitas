@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3a2a">
+<meta name="robots" content="noindex">
+<title>Cadastro de cliente</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:#0a0f0c;background:#eceff0}
+.pg{max-width:560px;margin:0 auto;min-height:100vh;background:#fff}
+header{background:#0b3a2a;color:#fff;padding:22px 20px 20px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.85;font-size:14.5px}
+form{padding:18px 20px 30px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
+label small{font-weight:500;color:#4b5550}
+input{font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #9aa6a0;border-radius:12px;width:100%;background:#fff;color:#0a0f0c}
+input:focus{outline:3px solid #ffc400;border-color:#0b3a2a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{font-size:14px;font-weight:600;min-height:20px}
+.st.ok{color:#15803d}.st.er{color:#b91c1c}
+button{font:inherit;font-weight:800;font-size:18px;min-height:58px;border:0;border-radius:14px;background:#0b3a2a;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}
+.dica{background:#fff6cc;border:1px solid #ffc400;border-radius:12px;padding:10px 12px;font-size:14px}
+.fim{padding:30px 20px;text-align:center}
+.fim b{display:block;font-size:20px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="pg">
+<header><h1>Cadastro de cliente</h1><p id="sub">Preencha e envie. Leva 1 minuto.</p></header>
+<form id="f" autocomplete="on" novalidate>
+  <div class="dica">Comece pelo CNPJ: a razão social, o nome fantasia e o endereço preenchem sozinhos.</div>
+  <label>CNPJ<input id="cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required></label>
+  <div class="st" id="cst"></div>
+  <label>Razão social<input id="razao" name="organization" placeholder="Nome da empresa" required></label>
+  <label>Nome fantasia<input id="fant" name="fantasia" placeholder="Nome da loja"></label>
+  <label>Endereço <small>(rua, número, bairro)</small><input id="end" name="street-address" placeholder="Rua, número, bairro"></label>
+  <label>Nome do comprador<input id="comp" name="name" autocomplete="name" placeholder="Quem faz os pedidos" required></label>
+  <div class="row">
+    <label>WhatsApp<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(19) 99999-9999" required></label>
+    <label>E-mail<input id="mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="email@loja.com"></label>
+  </div>
+  <div class="st er" id="err"></div>
+  <button type="submit" id="go">Enviar cadastro</button>
+</form>
+<div class="fim" id="fim" hidden><b>Pronto, obrigado!</b>Se o WhatsApp não abriu, toque no botão de novo.<br><br><button type="button" id="again">Abrir o WhatsApp de novo</button></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search),rep=(q.get("r")||"").replace(/\D/g,""),nome=q.get("v")||"",id=q.get("id")||"",topico=(q.get("t")||"").replace(/[^\w-]/g,""),chave=new URLSearchParams(location.hash.slice(1)).get("k")||"";
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
+async function cifra(obj){const k=await crypto.subtle.importKey("raw",b64u(chave),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(obj))));const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);
+  let bin="";all.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin)}
+const $=i=>document.getElementById(i),dig=s=>String(s||"").replace(/\D/g,"");
+if(nome)$("sub").textContent="Atendimento: "+nome+". Preencha e envie, leva 1 minuto.";
+const fmtCnpj=d=>d.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2").slice(0,18);
+function cnpjOk(c){c=dig(c);if(c.length!==14||/^(\d)\1+$/.test(c))return false;const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return calc(12)===+c[12]&&calc(13)===+c[13]}
+let ult="";
+$("cnpj").addEventListener("input",async e=>{const d=dig(e.target.value).slice(0,14);e.target.value=fmtCnpj(d);const st=$("cst");
+  if(d.length<14){st.textContent="";st.className="st";return}
+  if(!cnpjOk(d)){st.textContent="Confira o CNPJ: algum número está errado.";st.className="st er";return}
+  if(d===ult)return;ult=d;st.textContent="Buscando os dados da empresa…";st.className="st";
+  try{const r=await fetch("https://brasilapi.com.br/api/cnpj/v1/"+d);if(!r.ok)throw 0;const j=await r.json();
+    if(j.razao_social&&!$("razao").value)$("razao").value=j.razao_social;
+    if(j.nome_fantasia&&!$("fant").value)$("fant").value=j.nome_fantasia;
+    const end=[[j.descricao_tipo_de_logradouro,j.logradouro].filter(Boolean).join(" "),j.numero,j.bairro,j.municipio&&(j.municipio+(j.uf?"/"+j.uf:""))].filter(Boolean).join(", ");
+    if(end&&!$("end").value)$("end").value=end;
+    if(j.email&&!$("mail").value)$("mail").value=String(j.email).toLowerCase();
+    st.textContent="Dados da empresa preenchidos. Confira e complete o resto.";st.className="st ok"}
+  catch(x){st.textContent="Não consegui buscar agora. Pode preencher à mão.";st.className="st"}});
+$("tel").addEventListener("input",e=>{let d=dig(e.target.value).slice(0,11);e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+let link="";
+$("f").addEventListener("submit",async e=>{e.preventDefault();const er=$("err");er.textContent="";
+  const v={cnpj:$("cnpj").value.trim(),razao:$("razao").value.trim(),fant:$("fant").value.trim(),end:$("end").value.trim(),comp:$("comp").value.trim(),tel:$("tel").value.trim(),mail:$("mail").value.trim()};
+  if(!cnpjOk(v.cnpj)){er.textContent="Preencha um CNPJ válido.";$("cnpj").focus();return}
+  if(!v.razao){er.textContent="Preencha a razão social.";$("razao").focus();return}
+  if(!v.comp){er.textContent="Preencha o nome do comprador.";$("comp").focus();return}
+  if(dig(v.tel).length<10){er.textContent="Preencha o WhatsApp com DDD.";$("tel").focus();return}
+  const txt=`CADASTRO #${id||"novo"}\nRazão social: ${v.razao}\nNome fantasia: ${v.fant}\nCNPJ: ${v.cnpj}\nComprador: ${v.comp}\nTelefone/WhatsApp: ${v.tel}\nE-mail: ${v.mail}\nEndereço: ${v.end}`;
+  link=(rep.length>=10?"https://wa.me/55"+rep.replace(/^55(?=\d{10,11}$)/,""):"https://wa.me/")+"?text="+encodeURIComponent(txt);
+  const go=$("go");go.disabled=true;go.textContent="Enviando…";
+  if(topico&&chave){try{const body=await cifra({id,...v,t:Date.now()});const r=await fetch("https://ntfy.sh/"+topico,{method:"POST",body});if(!r.ok)throw 0;
+      $("f").hidden=true;$("fim").hidden=false;$("fim").innerHTML="<b>Cadastro enviado, obrigado!</b>"+(nome?nome+" já recebeu os seus dados.":"Os seus dados foram recebidos.");return}catch(x){}}
+  go.disabled=false;go.textContent="Enviar cadastro pelo WhatsApp";location.href=link;setTimeout(()=>{$("f").hidden=true;$("fim").hidden=false},800)});
+$("again").addEventListener("click",()=>{if(link)location.href=link});
+</script>
+</body>
+</html>
