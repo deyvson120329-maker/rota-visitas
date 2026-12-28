@@ -1,7 +1,7 @@
-const C="rota-v127";
+const C="rota-v128";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./index.html","./manifest.json","./logo-a.png","./icon.png","./logo-a-verde.png","./lr.js","./mg.js","./mg.css","./logo-a-noite.png"])))});
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=="rota-share").map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{const u=new URL(e.request.url);
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=="rota-share"&&!x.startsWith("apos-")).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(u.pathname.includes("/apos/"))return;
   // recebe arquivo/texto vindo do "Compartilhar" do Android
   if(e.request.method==="POST"&&u.pathname.endsWith("/share")){
     e.respondWith((async()=>{try{const f=await e.request.formData(),c=await caches.open("rota-share");
