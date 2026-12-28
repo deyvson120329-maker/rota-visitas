@@ -63,6 +63,10 @@ details.ct[open] summary i{transform:rotate(45deg)}
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:20;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px">
+<img src="logo.png" alt="" style="width:84px;height:84px"><div style="font-size:24px;font-weight:700">Após <span style="color:#D4AF37">Venda</span></div>
+<form id="gf" style="display:grid;gap:12px;width:100%;max-width:300px"><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Senha de 6 números" aria-label="Senha" style="font:inherit;font-size:22px;letter-spacing:.3em;text-align:center;border-radius:14px;border:1.5px solid #333;background:#1B1D22;color:#fff;padding:14px">
+<button class="pri big" style="background:#D4AF37;color:#111;border-color:#D4AF37">Entrar</button><div id="gerr" role="alert" style="color:#F87171;text-align:center;min-height:20px;font-size:14px"></div></form></div>
 <header><img src="logo.png" alt=""><h1>Após <span>Venda</span></h1><small id="sync"></small><a href="../" style="color:#fff;border:1px solid #444;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;text-decoration:none;margin-left:8px">Apus</a></header>
 <main id="app"></main>
 <div class="toast" id="toast" hidden></div>
@@ -74,7 +78,18 @@ details.ct[open] summary i{transform:rotate(45deg)}
 </nav>
 <script>
 (function(){
-const KEY="rota-falta-positivar-dez26";
+const KEY="rota-falta-positivar-dez26",OKK=KEY+"-apos-ok";
+const libera=()=>{const g=document.getElementById("gate");if(g)g.remove()};
+try{const o=JSON.parse(localStorage.getItem(OKK)||"null");if(o&&Date.now()-o.t<12*36e5){libera();localStorage.setItem(OKK,JSON.stringify({t:Date.now()}))}}catch(e){}
+// a senha é conferida abrindo o cofre do próprio Apus: nada da senha fica guardado aqui
+async function confere(pin){const html=await (await fetch("../index.html",{cache:"no-cache"})).text(),m=html.match(/const ENC=(\{[^\n]*?\});/);if(!m)throw new Error("sem cofre");const E=JSON.parse(m[1]),b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(E.s),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(E.i)},k,b64(E.d));return true}
+document.addEventListener("submit",async e=>{if(e.target.id!=="gf")return;e.preventDefault();const v=document.getElementById("pin").value.trim(),er=document.getElementById("gerr");er.style.color="#9CA3AF";er.textContent="Abrindo…";
+  let ok=false;try{ok=await confere(v)}catch(x){ok=false;if(String(x&&x.message)==="sem cofre"||x instanceof TypeError){er.style.color="#F87171";er.textContent="Sem internet pra conferir a senha. Tente de novo.";return}}
+  if(ok){localStorage.setItem(OKK,JSON.stringify({t:Date.now()}));libera()}else{er.style.color="#F87171";er.textContent="Senha errada";document.getElementById("pin").value=""}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElementById("gate")==null){try{localStorage.setItem(OKK,JSON.stringify({t:Date.now()}))}catch(e){}}});
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const $=id=>document.getElementById(id);
